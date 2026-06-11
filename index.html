@@ -1,0 +1,1517 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Wars Card Game — The New Hope Booster</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+        --rebel-red: #C0392B;
+        --rebel-orange: #E67E22;
+        --empire-grey: #2C3E50;
+        --empire-blue: #1A252F;
+        --starfield: #060A10;
+        --gold: #F1C40F;
+        --gold-dim: #9A8019;
+        --text-bright: #ECF0F1;
+        --text-dim: #7F8C8D;
+        --card-bg: #0D1520;
+        --rebel-glow: rgba(192,57,43,0.3);
+        --empire-glow: rgba(44,62,80,0.6);
+        --force-purple: #8E44AD;
+        --force-glow: rgba(142,68,173,0.35);
+    }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+        background: var(--starfield);
+        color: var(--text-bright);
+        font-family: 'Rajdhani', sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+        /* STARFIELD BACKGROUND */
+        body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 85%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 45% 50%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 82% 25%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 5% 55%, rgba(255,255,255,0.5) 0%, transparent 100%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+        /* HEADER */
+        header {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 48px 24px 32px;
+        border-bottom: 1px solid rgba(241,196,15,0.2);
+        background: linear-gradient(to bottom, rgba(6,10,16,0.95), rgba(6,10,16,0.7));
+    }
+
+        .title-eyebrow {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: var(--gold-dim);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+        h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(28px, 5vw, 52px);
+        font-weight: 900;
+        letter-spacing: 6px;
+        color: var(--gold);
+        text-shadow: 0 0 30px rgba(241,196,15,0.4), 0 0 60px rgba(241,196,15,0.15);
+        line-height: 1.1;
+        text-transform: uppercase;
+    }
+
+        .subtitle {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(13px, 2vw, 18px);
+        font-weight: 400;
+        letter-spacing: 8px;
+        color: var(--rebel-orange);
+        margin-top: 8px;
+        text-transform: uppercase;
+    }
+
+        .pack-meta {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        flex-wrap: wrap;
+    }
+
+        .meta-pill {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: var(--text-dim);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 4px 12px;
+        border-radius: 2px;
+    }
+
+        /* FILTERS */
+        .filters {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(6,10,16,0.95);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(241,196,15,0.1);
+        padding: 14px 24px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .filter-btn {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border: 1px solid rgba(255,255,255,0.15);
+        background: transparent;
+        color: var(--text-dim);
+        padding: 6px 14px;
+        cursor: pointer;
+        border-radius: 2px;
+        transition: all 0.15s;
+    }
+
+        .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(241,196,15,0.08); }
+        .filter-btn.rebel-active { border-color: var(--rebel-red); color: var(--rebel-orange); background: rgba(192,57,43,0.1); }
+        .filter-btn.empire-active { border-color: #4A90D9; color: #4A90D9; background: rgba(74,144,217,0.08); }
+        .filter-btn.force-active { border-color: var(--force-purple); color: #B07FCC; background: rgba(142,68,173,0.1); }
+
+        .search-box {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 12px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: var(--text-bright);
+        padding: 6px 14px;
+        border-radius: 2px;
+        outline: none;
+        width: 180px;
+    }
+
+        .search-box::placeholder { color: var(--text-dim); }
+        .search-box:focus { border-color: var(--gold); }
+
+        .card-count {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 11px;
+        color: var(--text-dim);
+        margin-left: auto;
+        white-space: nowrap;
+    }
+
+        /* GRID */
+        .grid {
+        position: relative;
+        z-index: 5;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 20px;
+        padding: 32px 24px;
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+        /* CARD */
+        .card {
+        position: relative;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        overflow: hidden;
+    }
+
+        .card:hover {
+        transform: translateY(-4px) scale(1.02);
+    }
+
+        .card.rebel { box-shadow: 0 0 0 1px rgba(192,57,43,0.5), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.rebel:hover { box-shadow: 0 0 0 1px var(--rebel-red), 0 12px 32px rgba(192,57,43,0.25); }
+
+        .card.empire { box-shadow: 0 0 0 1px rgba(74,144,217,0.4), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.empire:hover { box-shadow: 0 0 0 1px #4A90D9, 0 12px 32px rgba(74,144,217,0.2); }
+
+        .card.force { box-shadow: 0 0 0 1px rgba(142,68,173,0.5), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.force:hover { box-shadow: 0 0 0 1px var(--force-purple), 0 12px 32px rgba(142,68,173,0.25); }
+
+        .card.hq { box-shadow: 0 0 0 1px var(--gold-dim), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.hq:hover { box-shadow: 0 0 0 2px var(--gold), 0 12px 32px rgba(241,196,15,0.2); }
+
+        .card-inner {
+        background: var(--card-bg);
+        padding: 14px;
+        position: relative;
+    }
+
+        /* Card header stripe */
+        .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+    }
+
+        .card-name {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        line-height: 1.3;
+        text-transform: uppercase;
+        flex: 1;
+        margin-right: 8px;
+    }
+
+        .rebel .card-name { color: #E8E8E8; }
+        .empire .card-name { color: #C8DCF0; }
+        .force .card-name { color: #D4B0E8; }
+        .hq .card-name { color: var(--gold); }
+
+        .force-cost {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 15px;
+        font-weight: 900;
+        color: var(--gold);
+        background: rgba(241,196,15,0.08);
+        border: 1px solid var(--gold-dim);
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+        /* Art area — abstract starfield placeholder */
+        .card-art {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 2px;
+        margin-bottom: 10px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+        .rebel .card-art { border: 1px solid rgba(192,57,43,0.5); }
+        .empire .card-art { border: 1px solid rgba(74,144,217,0.4); }
+        .force .card-art { border: 1px solid rgba(142,68,173,0.5); }
+        .hq .card-art { border: 1px solid var(--gold-dim); }
+
+        .card:hover .rebel .card-art { border-color: var(--rebel-red); }
+        .card:hover .empire .card-art { border-color: #4A90D9; }
+        .card:hover .force .card-art { border-color: var(--force-purple); }
+        .card:hover .hq .card-art { border-color: var(--gold); }
+
+        .card-art-icon {
+        font-size: 36px;
+        position: relative;
+        z-index: 2;
+        filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+    }
+
+        .card-art-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+    }
+
+        /* type/faction row */
+        .card-meta-row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+    }
+
+        .tag {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 2px;
+    }
+
+        .tag-type { background: rgba(255,255,255,0.06); color: var(--text-dim); border: 1px solid rgba(255,255,255,0.1); }
+        .tag-rebel { background: rgba(192,57,43,0.15); color: #E07070; border: 1px solid rgba(192,57,43,0.3); }
+        .tag-empire { background: rgba(74,144,217,0.12); color: #7AAAD4; border: 1px solid rgba(74,144,217,0.25); }
+        .tag-force-tag { background: rgba(142,68,173,0.15); color: #B08ACC; border: 1px solid rgba(142,68,173,0.3); }
+        .tag-legendary { background: rgba(241,196,15,0.12); color: var(--gold); border: 1px solid rgba(241,196,15,0.3); }
+        .tag-keyword { background: rgba(46,204,113,0.1); color: #5DBA7F; border: 1px solid rgba(46,204,113,0.2); }
+
+        /* Stats */
+        .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+        .stat-box {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 2px;
+        text-align: center;
+        padding: 5px 4px;
+    }
+
+        .stat-label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 8px;
+        letter-spacing: 1px;
+        color: var(--text-dim);
+        display: block;
+        margin-bottom: 2px;
+    }
+
+        .stat-value {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+        .stat-hp .stat-value { color: #2ECC71; }
+        .stat-atk .stat-value { color: #E74C3C; }
+        .stat-fs .stat-value { color: #9B59B6; }
+        .stat-dur .stat-value { color: #3498DB; }
+        .stat-range .stat-value { color: var(--text-bright); font-size: 9px; }
+        .stat-slots .stat-value { color: var(--gold); }
+
+        /* Effect text */
+        .effect-text {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 11.5px;
+        font-weight: 400;
+        color: rgba(236,240,241,0.75);
+        line-height: 1.5;
+        border-top: 1px solid rgba(255,255,255,0.06);
+        padding-top: 8px;
+        margin-top: 4px;
+    }
+
+        .effect-label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 1px;
+        color: var(--gold-dim);
+        display: inline;
+        margin-right: 4px;
+    }
+
+        /* Faction stripe at bottom */
+        .faction-stripe {
+        height: 3px;
+        margin-top: 12px;
+        border-radius: 0 0 2px 2px;
+    }
+
+        .rebel .faction-stripe { background: linear-gradient(to right, var(--rebel-red), var(--rebel-orange)); }
+        .empire .faction-stripe { background: linear-gradient(to right, #1A252F, #4A90D9, #1A252F); }
+        .force .faction-stripe { background: linear-gradient(to right, #6C3483, var(--force-purple), #6C3483); }
+        .hq .faction-stripe { background: linear-gradient(to right, var(--gold-dim), var(--gold), var(--gold-dim)); }
+
+        /* ART backgrounds */
+        .art-rebel-unit { background: radial-gradient(ellipse at 50% 80%, rgba(192,57,43,0.25) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-rebel-hero { background: radial-gradient(ellipse at 50% 80%, rgba(230,126,34,0.3) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-rebel-vehicle { background: radial-gradient(ellipse at 30% 80%, rgba(52,152,219,0.2) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-rebel-location { background: radial-gradient(ellipse at 50% 100%, rgba(39,174,96,0.2) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-empire-unit { background: radial-gradient(ellipse at 50% 80%, rgba(74,144,217,0.2) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-empire-vehicle { background: radial-gradient(ellipse at 70% 80%, rgba(44,62,80,0.6) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-empire-location { background: radial-gradient(ellipse at 50% 100%, rgba(44,62,80,0.5) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-force { background: radial-gradient(ellipse at 50% 80%, rgba(142,68,173,0.35) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-hq { background: radial-gradient(ellipse at 50% 80%, rgba(241,196,15,0.2) 0%, rgba(6,10,16,0.9) 70%); }
+
+        /* HQ special */
+        .hq-dur {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+        .hq-dur-label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 1px;
+        color: var(--text-dim);
+    }
+
+        .hq-dur-bar {
+        flex: 1;
+        height: 6px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+        .hq-dur-fill {
+        height: 100%;
+        background: linear-gradient(to right, var(--gold-dim), var(--gold));
+        border-radius: 3px;
+    }
+
+        .hq-dur-val {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--gold);
+    }
+
+        /* MODAL */
+        .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.85);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+        background: var(--card-bg);
+        border-radius: 6px;
+        max-width: 480px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        padding: 28px;
+    }
+
+        .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: transparent;
+        border: none;
+        color: var(--text-dim);
+        font-size: 20px;
+        cursor: pointer;
+        font-family: 'Share Tech Mono', monospace;
+        line-height: 1;
+    }
+
+        .modal-close:hover { color: var(--gold); }
+
+        .modal h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+    }
+
+        .modal-sub {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--text-dim);
+        margin-bottom: 18px;
+    }
+
+        .modal-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+        .modal-stat {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 3px;
+        padding: 8px 6px;
+        text-align: center;
+    }
+
+        .modal-stat .stat-label { font-size: 9px; }
+        .modal-stat .stat-value { font-size: 16px; }
+
+        .modal-effect {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 3px;
+        padding: 14px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: rgba(236,240,241,0.85);
+        margin-bottom: 14px;
+    }
+
+        .modal-lore {
+        font-family: 'Rajdhani', sans-serif;
+        font-style: italic;
+        font-size: 12px;
+        color: var(--text-dim);
+        border-left: 2px solid rgba(241,196,15,0.2);
+        padding-left: 12px;
+        line-height: 1.6;
+    }
+
+        .modal-art {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+        .modal-overlay .hq .modal-art { border: 1px solid var(--gold-dim); }
+        .modal-overlay .rebel .modal-art { border: 1px solid rgba(192,57,43,0.5); }
+        .modal-overlay .empire .modal-art { border: 1px solid rgba(74,144,217,0.4); }
+        .modal-overlay .force .modal-art { border: 1px solid rgba(142,68,173,0.5); }
+
+        .modal-art-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+        .modal-art-icon {
+        font-size: 72px;
+        filter: drop-shadow(0 0 12px rgba(255,255,255,0.2));
+    }
+
+        /* Section dividers */
+        .section-header {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 24px;
+        margin: 12px 0 0;
+    }
+
+        .section-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+        .section-title.rebel { color: var(--rebel-red); }
+        .section-title.empire { color: #4A90D9; }
+        .section-title.force-section { color: var(--force-purple); }
+        .section-title.hq-section { color: var(--gold); }
+
+        .section-line { flex: 1; height: 1px; }
+        .section-line.rebel { background: linear-gradient(to right, rgba(192,57,43,0.4), transparent); }
+        .section-line.empire { background: linear-gradient(to right, rgba(74,144,217,0.3), transparent); }
+        .section-line.force-section { background: linear-gradient(to right, rgba(142,68,173,0.4), transparent); }
+        .section-line.hq-section { background: linear-gradient(to right, rgba(241,196,15,0.3), transparent); }
+
+        /* Hidden */
+        .hidden { display: none !important; }
+
+        /* scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--starfield); }
+        ::-webkit-scrollbar-thumb { background: rgba(241,196,15,0.2); border-radius: 2px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="title-eyebrow">Star Wars Card Game · Official Booster Pack #001</div>
+    <h1>A New Hope</h1>
+    <div class="subtitle">The Rebellion Begins</div>
+    <div class="pack-meta">
+        <span class="meta-pill">84 Cards</span>
+        <span class="meta-pill">4 HQ Cards</span>
+        <span class="meta-pill">Rebel Alliance · Galactic Empire</span>
+        <span class="meta-pill">Version 1.0 · 1977</span>
+    </div>
+</header>
+
+<div class="filters" id="filters">
+    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+    <button class="filter-btn" onclick="setFilter('rebel', this)" id="btn-rebel">Rebel</button>
+    <button class="filter-btn" onclick="setFilter('empire', this)" id="btn-empire">Empire</button>
+    <button class="filter-btn" onclick="setFilter('force', this)" id="btn-force">Force Powers</button>
+    <button class="filter-btn" onclick="setFilter('hq', this)" id="btn-hq">HQ Cards</button>
+    <span style="width:1px;height:20px;background:rgba(255,255,255,0.1);"></span>
+    <button class="filter-btn" onclick="setTypeFilter('Unit', this)">Units</button>
+    <button class="filter-btn" onclick="setTypeFilter('Location', this)">Locations</button>
+    <button class="filter-btn" onclick="setTypeFilter('Vehicle', this)">Vehicles</button>
+    <button class="filter-btn" onclick="setTypeFilter('Equipment', this)">Equipment</button>
+    <input class="search-box" type="text" placeholder="Search cards..." oninput="searchCards(this.value)" />
+    <span class="card-count" id="card-count">84 cards</span>
+</div>
+
+<div id="card-grid" class="grid"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal" id="modal-content">
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+    const CARDS = [
+    // ═══════════════════════════════════════════
+    // HQ CARDS
+    // ═══════════════════════════════════════════
+    {
+        id:"hq1", name:"Massassi Temple", faction:"rebel", type:"HQ", subtype:"HQ",
+        art:"art-hq", icon:"🏛️",
+        dur:26, cost:0,
+        factionBonus:"All Rebel units gain +1 HP.",
+        passive:"At the start of your turn, if you have 3 or fewer units on the Front Line, draw 1 extra card.",
+        active:"Cost 3 — Seek: search your deck for any Rebel Infantry or Elite unit and add it to your hand.",
+        lore:"Hidden in the jungles of Yavin 4, the ancient Massassi Temple became the beating heart of the Rebellion's desperate gamble against the Empire."
+    },
+    {
+        id:"hq2", name:"Tantive IV", faction:"rebel", type:"HQ", subtype:"HQ",
+        art:"art-hq", icon:"🚀",
+        dur:22, cost:0,
+        factionBonus:"All Rebel units gain +1 HP.",
+        passive:"At the start of your turn, if you have a Hero unit on the field, draw 1 extra card.",
+        active:"Cost 3 — Diplomatic Immunity: negate the next instance of damage dealt to this HQ this turn. All enemy units are Suppressed until your next turn (the crew broadcasts a distress signal).",
+        lore:"The Corellian corvette that carried Leia Organa, two droids, and the hope of the Rebellion — intercepted above Tatooine, but never truly stopped."
+    },
+    {
+        id:"hq3", name:"Death Star Command Deck", faction:"empire", type:"HQ", subtype:"HQ",
+        art:"art-hq", icon:"💀",
+        dur:30, cost:0,
+        factionBonus:"All Empire units gain +1 ATK.",
+        passive:"Once per turn, when an Empire unit destroys an enemy unit, gain 1 Force.",
+        active:"Cost 6 — Fortify: reduce all incoming damage to this HQ this turn to 0. Once per game.",
+        keywords:["Legendary"],
+        lore:"The Death Star — a moon-sized battle station capable of destroying entire planets. For the Emperor, it was not merely a weapon, but a statement of absolute dominion."
+    },
+    {
+        id:"hq4", name:"Star Destroyer Bridge", faction:"empire", type:"HQ", subtype:"HQ",
+        art:"art-hq", icon:"⚔️",
+        dur:22, cost:0,
+        factionBonus:"All Empire units gain +1 ATK.",
+        passive:"At the start of each of your turns, if you have 4 units on your Front Line, gain +2 Force instead of +1.",
+        active:"Cost 3 — Intel: look at the top 4 cards of your opponent's deck. You may rearrange them in any order.",
+        lore:"From the bridge of an Imperial Star Destroyer, Grand Moff Tarkin ruled not through negotiation but through the demonstration of overwhelming, crushing force."
+    },
+
+    // ═══════════════════════════════════════════
+    // REBEL ALLIANCE — UNITS (Heroes/Villains)
+    // ═══════════════════════════════════════════
+    {
+        id:"r1", name:"Luke Skywalker", faction:"rebel", type:"Unit", subtype:"Hero",
+        art:"pics/luke.jpg", icon:"⚔️",
+        hp:6, atk:4, fs:1, range:"Melee", slots:2, cost:6,
+        keywords:["Legendary","Is Pilot"],
+        effect:"[Passive] Once per turn, after Luke destroys a unit in combat, he may immediately attack again. [Passive] Beginner's Luck: once per game, Luke may use one Force Power requiring FS 2 as if he met the requirement — his instincts briefly exceed his training.",
+        lore:"A farm boy from Tatooine who had never heard of the Force a week ago — and somehow keeps surviving anyway."
+    },
+    {
+        id:"r2", name:"Princess Leia Organa", faction:"rebel", type:"Unit", subtype:"Hero",
+        art:"art-rebel-hero", icon:"👑",
+        hp:5, atk:3, fs:1, range:"Ranged", slots:2, cost:6,
+        keywords:["Legendary"],
+        effect:"[Passive] All Rebel units within 1 slot of Leia gain +1 ATK. [Active — Cost 2] Rally: give all Rebel units +1 HP until end of opponent's next turn.",
+        lore:"Diplomat, spy, general. Leia Organa carried the Rebellion in her heart long before she carried its plans in an R2 unit."
+    },
+    {
+        id:"r3", name:"Han Solo", faction:"rebel", type:"Unit", subtype:"Hero",
+        art:"art-rebel-hero", icon:"🔫",
+        hp:6, atk:5, fs:0, range:"Ranged", slots:2, cost:7,
+        keywords:["Legendary","Is Pilot"],
+        effect:"[Passive] Han always shoots first — if this unit is targeted by an Attack timing Force Power, Han deals 2 damage to the targeting unit before the effect resolves. [Active — Cost 2] Scoundrel's Luck: negate the next instance of damage dealt to Han this turn.",
+        lore:"'Never tell me the odds.' Han Solo proved that sometimes the most dangerous man in the room is the one with nothing to lose."
+    },
+    {
+        id:"r4", name:"Obi-Wan Kenobi", faction:"rebel", type:"Unit", subtype:"Hero",
+        art:"art-rebel-hero", icon:"🧙",
+        hp:5, atk:3, fs:3, range:"Melee", slots:2, cost:7,
+        keywords:["Legendary"],
+        effect:"[Passive] Friendly units adjacent to Obi-Wan gain Immunity to Stun. [On Destroy] When Obi-Wan is destroyed, place him in the Force Pool. All Rebel units gain +1 ATK and +1 FS until end of your next turn. He cannot be re-deployed.",
+        lore:"If you strike me down, I shall become more powerful than you can possibly imagine."
+    },
+    {
+        id:"r5", name:"Chewbacca", faction:"rebel", type:"Unit", subtype:"Hero",
+        art:"art-rebel-hero", icon:"🦁",
+        hp:9, atk:4, fs:0, range:"Melee", slots:2, cost:7,
+        keywords:["Legendary","Is Pilot"],
+        effect:"[Passive] Chewbacca cannot be Disarmed or Suppressed. [Reactive] When Han Solo would be destroyed, Chewie may step in — redirect the killing blow to himself instead (Chewie takes the damage, Han survives at 1 HP).",
+        lore:"The Wookiee co-pilot of the Millennium Falcon. Loyal, fierce, and perfectly capable of ripping arms from their sockets."
+    },
+    {
+        id:"r6", name:"R2-D2", faction:"rebel", type:"Unit", subtype:"Hero",
+        art:"art-rebel-hero", icon:"🤖",
+        hp:3, atk:1, fs:0, range:"Melee", slots:1, cost:3,
+        keywords:["Legendary","Droid"],
+        effect:"[Passive] R2 cannot be targeted by Force Powers. [Active — Cost 1] Interface: search your deck for one Equipment card and add it to your hand. [Active — Cost 2] Holo-Transmit: look at the top 3 cards of your deck; keep 1, return the rest in any order.",
+        lore:"A little astromech who held the fate of the Rebellion in his dome-shaped head."
+    },
+    {
+        id:"r7", name:"C-3PO", faction:"rebel", type:"Unit", subtype:"Hero",
+        art:"art-rebel-hero", icon:"🤖",
+        hp:2, atk:0, fs:0, range:"Melee", slots:1, cost:2,
+        keywords:["Legendary","Droid"],
+        effect:"[Passive] Droids on your side of the field deal 1 less damage from attacks. [Passive] When C-3PO is on the field, you may look at the top card of your deck at any time. [Reactive] Once per turn, when a Droid ally would be destroyed, Threepio warns them — that Droid survives at 1 HP instead.",
+        lore:"Fluent in over six million forms of communication. Mostly uses this to explain why everything is going to go horribly wrong."
+    },
+
+    // ═══════════════════════════════════════════
+    // REBEL — ELITE UNITS
+    // ═══════════════════════════════════════════
+    {
+        id:"r8", name:"Wedge Antilles", faction:"rebel", type:"Unit", subtype:"Elite",
+        art:"art-rebel-unit", icon:"✈️",
+        hp:5, atk:4, fs:1, range:"Ranged", slots:2, cost:6,
+        keywords:["Is Pilot"],
+        effect:"[Passive] When piloting a Flying Vehicle, Wedge gains +2 ATK. [Passive] Vehicle Hunter — doubles ATK when attacking Vehicles.",
+        lore:"The best pilot the Rebellion never officially had — Wedge Antilles survived the Death Star trench run and lived to fight another day."
+    },
+    {
+        id:"r9", name:"Biggs Darklighter", faction:"rebel", type:"Unit", subtype:"Elite",
+        art:"art-rebel-unit", icon:"✈️",
+        hp:4, atk:3, fs:1, range:"Ranged", slots:2, cost:5,
+        keywords:["Is Pilot"],
+        effect:"[Passive] While Biggs is on the field, Luke Skywalker cannot be targeted by Ranged attacks (enemies must attack Biggs first if possible). [On Deploy] Draw 1 card.",
+        lore:"Luke's childhood friend who joined the Rebellion and gave everything to shield his wingman at Yavin."
+    },
+    {
+        id:"r10", name:"Gold Leader (Jon \"Dutch\" Vander)", faction:"rebel", type:"Unit", subtype:"Elite",
+        art:"art-rebel-unit", icon:"✈️",
+        hp:5, atk:3, fs:0, range:"Ranged", slots:2, cost:5,
+        keywords:["Is Pilot"],
+        effect:"[Passive] All Y-Wing Vehicle cards cost 1 less Force to deploy. [Active — Cost 2] Attack Run: this unit may attack twice this turn, but cannot move or block.",
+        lore:"Gold Leader coordinated the first trench run assault on the Death Star — a Y-Wing pilot who knew the mission was a long shot and flew it anyway."
+    },
+    {
+        id:"r11", name:"Mon Mothma", faction:"rebel", type:"Unit", subtype:"Elite",
+        art:"art-rebel-unit", icon:"👩‍💼",
+        hp:3, atk:1, fs:1, range:"Melee", slots:2, cost:4,
+        keywords:[],
+        effect:"[Passive] At the start of your turn, if Mon Mothma is on the field, gain +1 additional Force. [Active — Cost 3] Many Bothans Died: Seek a Location card from your deck and play it immediately without paying its Force cost.",
+        lore:"The quiet, unshakeable voice of the Alliance Senate — Mon Mothma turned words into warriors and sacrifice into strategy."
+    },
+
+    // ═══════════════════════════════════════════
+    // REBEL — INFANTRY UNITS
+    // ═══════════════════════════════════════════
+    {
+        id:"r12", name:"Rebel Trooper", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🪖",
+        hp:3, atk:2, fs:0, range:"Ranged", slots:1, cost:3,
+        keywords:[],
+        effect:"[Passive] When 3 or more Rebel Troopers are on the Front Line simultaneously, they each gain +1 ATK.",
+        lore:"Ordinary men and women who chose to fight for something bigger than themselves."
+    },
+    {
+        id:"r13", name:"Rebel Commando", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🪖",
+        hp:3, atk:3, fs:0, range:"Ranged", slots:1, cost:4,
+        keywords:[],
+        effect:"[On Deploy] Choose one: Stun an enemy unit for 1 turn, OR deal 2 damage to an enemy Location.",
+        lore:"Specially trained for infiltration and sabotage. They strike fast, hit hard, and vanish before the Empire can respond."
+    },
+    {
+        id:"r14", name:"Rebel Scout", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🔭",
+        hp:2, atk:2, fs:0, range:"Ranged", slots:1, cost:2,
+        keywords:[],
+        effect:"[On Deploy] Look at your opponent's hand. [Passive] This unit's attacks cannot be intercepted by Flying units.",
+        lore:"Speed and information are a rebel's best weapons. Scouts move ahead of the fleet and send back what the Empire least wants known."
+    },
+    {
+        id:"r15", name:"Alliance Medic", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"⚕️",
+        hp:2, atk:1, fs:1, range:"Melee", slots:1, cost:3,
+        keywords:[],
+        effect:"[Active — Cost 1] Field Triage: restore 2 HP to a friendly unit (up to its base max). [Passive] When a Rebel unit adjacent to this medic would be destroyed, it instead survives at 1 HP once per turn.",
+        lore:"The unsung heroes of the Rebel Alliance — those who put the wounded back on their feet to fight again."
+    },
+    {
+        id:"r16", name:"Rebel Pilot", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"✈️",
+        hp:3, atk:2, fs:1, range:"Ranged", slots:1, cost:3,
+        keywords:["Is Pilot"],
+        effect:"[Passive] When piloting a Vehicle, this unit gains +1 ATK and +1 HP on top of the Vehicle's stats.",
+        lore:"Every pilot in Red or Gold Squadron earned their wings through courage rather than breeding."
+    },
+    {
+        id:"r17", name:"Alderaanian Guard", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🛡️",
+        hp:4, atk:2, fs:0, range:"Melee", slots:1, cost:3,
+        keywords:[],
+        effect:"[Passive] This unit cannot be Disarmed. [Reactive] When Princess Leia Organa would take damage, redirect up to 3 of that damage to this unit instead.",
+        lore:"The honor guard of Alderaan — soldiers who swore an oath to a planet that no longer exists."
+    },
+    {
+        id:"r18", name:"Bothan Spy", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🕵️",
+        hp:2, atk:2, fs:0, range:"Melee", slots:1, cost:3,
+        keywords:[],
+        effect:"[On Deploy] Intel: look at the top 3 cards of your opponent's deck. You may discard 1 of them. [Passive] This unit cannot be targeted by Force Powers with Influence type.",
+        lore:"Many Bothans died to bring the Alliance this information."
+    },
+    {
+        id:"r19", name:"Yavin Ground Crew", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🔧",
+        hp:2, atk:1, fs:0, range:"Melee", slots:1, cost:2,
+        keywords:[],
+        effect:"[Active — Cost 1] Emergency Refit: attach an Equipment card from your hand to a friendly unit without spending additional Force. [Passive] Vehicle cards cost 1 less Force to deploy while this unit is on the field.",
+        lore:"The ground crew who kept X-Wings flying on baling wire, prayer, and an intimate knowledge of fusion reactors."
+    },
+    {
+        id:"r20", name:"Mon Cal Technician", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🐟",
+        hp:2, atk:1, fs:0, range:"Melee", slots:1, cost:2,
+        keywords:[],
+        effect:"[Active — Cost 1] Repair: restore 3 HP to a friendly Vehicle (the Vehicle's unit card, up to its base HP). [Passive] Flying Vehicles on your side gain +1 HP.",
+        lore:"The Mon Calamari built starships for peace. When the Empire came, they built them for war."
+    },
+
+    // ═══════════════════════════════════════════
+    // REBEL — DROIDS
+    // ═══════════════════════════════════════════
+    {
+        id:"r21", name:"Astromech Droid (R5-D4)", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🤖",
+        hp:2, atk:0, fs:0, range:"Melee", slots:1, cost:2,
+        keywords:["Droid"],
+        effect:"[Active — Cost 1] Patch Run: restore 2 HP to a friendly Vehicle. [On Destroy] When this unit is destroyed, the closest friendly Pilot unit gains +1 ATK for the remainder of the game (permanent).",
+        lore:"A bad motivator and a moment of bad luck — or perhaps a quiet act of fate."
+    },
+    {
+        id:"r22", name:"Rebel Battle Droid (Protocol Override)", faction:"rebel", type:"Unit", subtype:"Infantry",
+        art:"art-rebel-unit", icon:"🤖",
+        hp:3, atk:2, fs:0, range:"Melee", slots:1, cost:3,
+        keywords:["Droid"],
+        effect:"[Passive] When this unit destroys an enemy Droid unit, gain 1 Force. [Passive] Immune to all status effects.",
+        lore:"Reprogrammed and repurposed — a reminder that loyalty is software, not hardware."
+    },
+
+    // ═══════════════════════════════════════════
+    // REBEL — LOCATIONS
+    // ═══════════════════════════════════════════
+    {
+        id:"r23", name:"Yavin 4 Jungle Base", faction:"rebel", type:"Location", subtype:"Location",
+        art:"art-rebel-location", icon:"🌴",
+        dur:10, cost:3,
+        effect:"[Passive] At the start of your turn, if this location is standing, gain +1 Force. [Spawn] Rebel Troopers and Rebel Pilots can be deployed from this location for 1 less Force. [Triggered] When a Rebel unit is destroyed, draw 1 card.",
+        lore:"The jungle world of Yavin 4 hid the Rebellion's greatest secret and bore witness to its greatest victory."
+    },
+    {
+        id:"r24", name:"Rebel Hangar Bay", faction:"rebel", type:"Location", subtype:"Location",
+        art:"art-rebel-location", icon:"🏭",
+        dur:8, cost:3,
+        effect:"[Passive] All Rebel Vehicle cards cost 1 less Force. [Active — Cost 2] Emergency Launch: deploy a Vehicle card from your hand to a Pilot unit immediately, without spending the Vehicle's Force cost (once per turn).",
+        lore:"The hangar bays of Alliance frigates were never quiet — always another ship to repair, rearm, or mourn."
+    },
+    {
+        id:"r25", name:"Rebel War Room", faction:"rebel", type:"Location", subtype:"Location",
+        art:"art-rebel-location", icon:"🗺️",
+        dur:7, cost:2,
+        effect:"[Passive] During your Deploy phase, you may look at the top 2 cards of your deck. You may put one in your hand (discard the other). [Active — Cost 3] Battle Plan: draw 3 cards. This destroys the War Room immediately after.",
+        lore:"The holographic table at the center of every Rebel command room — the place where desperate odds were turned into desperate plans."
+    },
+    {
+        id:"r26", name:"Mos Eisley Cantina", faction:"rebel", type:"Location", subtype:"Location",
+        art:"art-rebel-location", icon:"🍺",
+        dur:6, cost:2,
+        effect:"[Passive] Once per turn, you may deploy a Bounty Hunter unit as if it were a Rebel unit (it gains the Rebel tag and benefits from Rebel HQ bonuses). [Active — Cost 2] You're Not From Around Here: Disarm target enemy unit for 1 turn.",
+        lore:"A wretched hive of scum and villainy — and the place where the Rebellion found its most unlikely heroes."
+    },
+    {
+        id:"r27", name:"Echo Base (Hoth)", faction:"rebel", type:"Location", subtype:"Location",
+        art:"art-rebel-location", icon:"🧊",
+        dur:12, cost:4,
+        effect:"[Passive] All Rebel units gain +1 HP. [Passive] Empire units that enter your Front Line are Immobilized for 1 turn. [Active — Cost 3] Evacuation Protocol: return up to 2 friendly units from the field to your hand.",
+        lore:"Cut into the glaciers of Hoth, Echo Base became both sanctuary and battleground — a bolt hole that could not hold forever."
+    },
+    {
+        id:"r28", name:"Rebel Medical Frigate", faction:"rebel", type:"Location", subtype:"Location",
+        art:"art-rebel-location", icon:"🚑",
+        dur:8, cost:3,
+        effect:"[Passive] At the end of your turn, restore 1 HP to every damaged Rebel unit on the field. [Active — Cost 3] Emergency Surgery: fully restore 1 friendly unit to its base HP. That unit cannot attack next turn.",
+        lore:"The battered ships that followed the fleet, receiving the wounded and returning them — sometimes — to the fight."
+    },
+    {
+        id:"r29", name:"Jedi Archive Ruins", faction:"rebel", type:"Location", subtype:"Location",
+        art:"art-rebel-location", icon:"📚",
+        dur:6, cost:2,
+        effect:"[Passive] Once per game, you may retrieve a Force Power card from your discard pile and add it to your hand. [Active — Cost 2] Ancient Knowledge: give a friendly unit with FS 1+ a permanent +1 FS (max 3).",
+        lore:"Scattered remnants of the old Order — enough to teach a student to feel the Force, but not nearly enough to master it."
+    },
+
+    // ═══════════════════════════════════════════
+    // REBEL — VEHICLES
+    // ═══════════════════════════════════════════
+    {
+        id:"r30", name:"X-Wing Starfighter", faction:"rebel", type:"Vehicle", subtype:"Vehicle",
+        art:"art-rebel-vehicle", icon:"✈️",
+        hp:5, atk:4, range:"Ranged", cost:5,
+        keywords:["Flying"],
+        effect:"[Passive] While piloted by a unit with FS 1+, this Vehicle gains +1 ATK. [Eject 2] Pilot survives at 2 HP when destroyed.",
+        lore:"The workhorse of the Rebel fleet — four laser cannons, proton torpedoes, and an astromech socket for the droid who'd get you home."
+    },
+    {
+        id:"r31", name:"Y-Wing Starfighter", faction:"rebel", type:"Vehicle", subtype:"Vehicle",
+        art:"art-rebel-vehicle", icon:"✈️",
+        hp:6, atk:3, range:"Ranged", cost:5,
+        keywords:["Flying"],
+        effect:"[Passive] This Vehicle's attacks ignore Protect effects. [Active — Cost 2] Ion Cannon: deal 3 damage to target Location or HQ, ignoring any damage reduction. [Eject 1]",
+        lore:"Old, slow, and built like a flying tank — the Y-Wing lacked grace, but it didn't need grace to deliver a proton bomb."
+    },
+    {
+        id:"r32", name:"Millennium Falcon", faction:"rebel", type:"Vehicle", subtype:"Vehicle",
+        art:"art-rebel-vehicle", icon:"🚀",
+        hp:8, atk:5, range:"Ranged", cost:8,
+        keywords:["Flying","Legendary"],
+        effect:"[Passive] The Falcon can only be piloted by Han Solo or Chewbacca. While piloted by Han Solo, it gains +2 ATK and 'Han Shoots First' — if targeted by an Attack timing reaction, deal 3 damage to the targeting unit first. [Eject 3 — Han only]",
+        lore:"She may not look like much, but she's got it where it counts."
+    },
+    {
+        id:"r33", name:"Snowspeeder", faction:"rebel", type:"Vehicle", subtype:"Vehicle",
+        art:"art-rebel-vehicle", icon:"🚁",
+        hp:3, atk:3, range:"Ranged", cost:3,
+        keywords:["Flying"],
+        effect:"[Passive] Vehicle Hunter — doubles ATK when attacking Vehicles. [Active — Cost 2] Tow Cable: Immobilize and deal 4 damage to target Ground Vehicle. [Bound] Pilot is destroyed with vehicle; −1 Force Cost.",
+        lore:"Converted civilian airspeeders were never meant to fight AT-ATs. The pilots who tried it anyway became legends."
+    },
+    {
+        id:"r34", name:"T-16 Skyhopper", faction:"rebel", type:"Vehicle", subtype:"Vehicle",
+        art:"art-rebel-vehicle", icon:"🛩️",
+        hp:3, atk:2, range:"Ranged", cost:3,
+        keywords:["Flying"],
+        effect:"[Passive] The piloting unit may reposition twice per turn while mounted in this vehicle. [On Deploy] Draw 1 card.",
+        lore:"Luke spent his teenage years bull's-eyeing womp rats in one of these. Two meters wide. Hard to miss — if you knew the target."
+    },
+
+    // ═══════════════════════════════════════════
+    // REBEL — EQUIPMENT
+    // ═══════════════════════════════════════════
+    {
+        id:"r35", name:"DL-44 Heavy Blaster", faction:"rebel", type:"Equipment", subtype:"Equipment",
+        art:"art-rebel-unit", icon:"🔫",
+        cost:2,
+        effect:"[Equip — 1 slot] +2 ATK. [Passive] Once per turn, after this unit attacks, it may attack again for 1 Force. If equipped on Han Solo, the extra attack costs 0 Force.",
+        lore:"Han Solo's signature sidearm — a blaster that fired first, fired fast, and asked questions never."
+    },
+    {
+        id:"r36", name:"Rebel Flak Jacket", faction:"rebel", type:"Equipment", subtype:"Equipment",
+        art:"art-rebel-unit", icon:"🛡️",
+        cost:1,
+        effect:"[Equip — 1 slot] +2 HP. [Passive] The first time this unit takes damage each turn, reduce that damage by 1.",
+        lore:"It won't stop a lightsaber. It might stop a stormtrooper's blaster bolt — and that's good enough."
+    },
+    {
+        id:"r37", name:"Macrobinoculars", faction:"rebel", type:"Equipment", subtype:"Equipment",
+        art:"art-rebel-unit", icon:"🔭",
+        cost:1,
+        effect:"[Equip — 1 slot] [Passive] This unit gains Ranged range if it had Melee. [Active — Cost 1] Scan: look at the top 2 cards of your opponent's deck.",
+        lore:"Standard Alliance field kit — knowing what's coming over the ridge is half the battle."
+    },
+    {
+        id:"r38", name:"Proton Torpedo Pack", faction:"rebel", type:"Equipment", subtype:"Equipment",
+        art:"art-rebel-unit", icon:"💥",
+        cost:3,
+        effect:"[Equip — 1 slot — Is Pilot only] [Active — Cost 2, Once per game] Fire Torpedoes: deal 6 damage to target Location or HQ, ignoring all damage reduction. If targeted at the Death Star HQ, deal 10 damage instead.",
+        lore:"Two meters wide. Use the Force."
+    },
+    {
+        id:"r39", name:"Lightsaber (Blue)", faction:"rebel", type:"Equipment", subtype:"Equipment",
+        art:"art-rebel-unit", icon:"💙",
+        cost:3,
+        effect:"[Equip — 1 slot — FS 1+ only] +3 ATK. [Passive] Attacks from this unit bypass Protect effects. [Passive] This unit is immune to Disarm.",
+        lore:"Anakin Skywalker's lightsaber — lost on Bespin, found again, and destined for a new hand."
+    },
+    {
+        id:"r40", name:"Thermal Detonator", faction:"rebel", type:"Equipment", subtype:"Equipment",
+        art:"art-rebel-unit", icon:"💣",
+        cost:2,
+        effect:"[Equip — 1 slot] [Active — Cost 0, Once per game, On Destroy] Detonate: when the equipped unit is destroyed, deal 3 damage to all adjacent enemy units and the unit that destroyed them.",
+        lore:"A small, silver ball with a very large opinion about personal space."
+    },
+    {
+        id:"r41", name:"Stormtrooper Disguise", faction:"rebel", type:"Equipment", subtype:"Equipment",
+        art:"art-rebel-unit", icon:"🪖",
+        cost:2,
+        effect:"[Equip — 1 slot] [Passive] Enemy Force Powers with type Influence cannot target this unit. [Active — Cost 0, Once] Reveal: remove disguise and deal 2 damage to target enemy unit (shock from the deception). Draw 1 card.",
+        lore:"Someone had to volunteer to put on the white armor. It was a terrible idea. It worked perfectly."
+    },
+
+    // ═══════════════════════════════════════════
+    // GALACTIC EMPIRE — HEROES/VILLAINS
+    // ═══════════════════════════════════════════
+    {
+        id:"e1", name:"Darth Vader", faction:"empire", type:"Unit", subtype:"Villain",
+        art:"art-empire-unit", icon:"😈",
+        hp:8, atk:6, fs:3, range:"Melee", slots:2, cost:9,
+        keywords:["Legendary","Is Pilot"],
+        effect:"[Passive] Vader cannot be targeted by Force Powers with FS lower than 3. [Passive] When Vader destroys a unit, all enemy units are Suppressed until start of opponent's next turn. [Active — Cost 2] Force Choke: deal 3 damage to target unit; it cannot attack next turn.",
+        lore:"'I find your lack of faith disturbing.' The Dark Lord of the Sith — servant of the Emperor, fallen father, and the galaxy's most terrifying instrument of will."
+    },
+    {
+        id:"e2", name:"Grand Moff Tarkin", faction:"empire", type:"Unit", subtype:"Villain",
+        art:"art-empire-unit", icon:"🎖️",
+        hp:4, atk:2, fs:0, range:"Ranged", slots:2, cost:5,
+        keywords:["Legendary"],
+        effect:"[Passive] While Tarkin is on the field, Empire units gain +1 ATK. [Passive] The Death Star HQ's Active ability costs 2 less Force. [Active — Cost 3] Terminate with Extreme Prejudice: destroy target enemy Location immediately.",
+        lore:"'Evacuate? In our moment of triumph?' Grand Moff Tarkin preferred power to safety, and the galaxy paid for his certainty."
+    },
+    {
+        id:"e3", name:"General Tagge", faction:"empire", type:"Unit", subtype:"Elite",
+        art:"art-empire-unit", icon:"🎖️",
+        hp:3, atk:2, fs:0, range:"Ranged", slots:2, cost:4,
+        keywords:[],
+        effect:"[Passive] Once per turn, when an Empire unit would take damage, reduce that damage by 1. [Active — Cost 2] Tactical Regroup: reposition up to 2 friendly units simultaneously (counts as both units' repositions for the turn).",
+        lore:"One of the few Imperial commanders cautious enough to survive. His warnings went unheeded — and he was right."
+    },
+
+    // ═══════════════════════════════════════════
+    // EMPIRE — ELITE / INFANTRY UNITS
+    // ═══════════════════════════════════════════
+    {
+        id:"e4", name:"Imperial TIE Ace", faction:"empire", type:"Unit", subtype:"Elite",
+        art:"art-empire-unit", icon:"✈️",
+        hp:4, atk:4, fs:0, range:"Ranged", slots:2, cost:5,
+        keywords:["Is Pilot"],
+        effect:"[Passive] When piloting a Flying Vehicle, this unit gains +1 ATK. Vehicle Hunter — doubles ATK vs Vehicles.",
+        lore:"The Empire's best pilots flew without shields, trading survival odds for raw speed and aggression."
+    },
+    {
+        id:"e5", name:"Stormtrooper Squad", faction:"empire", type:"Unit", subtype:"Infantry",
+        art:"art-empire-unit", icon:"🪖",
+        hp:3, atk:2, fs:0, range:"Ranged", slots:1, cost:3,
+        keywords:[],
+        effect:"[Passive] When 3 or more Stormtrooper units are on the field, they each gain +1 HP. [On Deploy — Cost 1] Fire Discipline: Stun target enemy unit for 1 turn.",
+        lore:"Precision training. Standard-issue armour. An inexplicably poor hit rate. They more than compensate in numbers."
+    },
+    {
+        id:"e6", name:"Imperial Officer", faction:"empire", type:"Unit", subtype:"Infantry",
+        art:"art-empire-unit", icon:"🎖️",
+        hp:2, atk:1, fs:0, range:"Melee", slots:1, cost:2,
+        keywords:[],
+        effect:"[Passive] All Empire Infantry units on the field gain +1 ATK. [On Deploy] Gain 1 Force.",
+        lore:"The men who kept the machine running — terrified of failure and just as terrified of success that outshone a superior."
+    },
+    {
+        id:"e7", name:"Imperial Navy Trooper", faction:"empire", type:"Unit", subtype:"Infantry",
+        art:"art-empire-unit", icon:"🪖",
+        hp:3, atk:2, fs:0, range:"Ranged", slots:1, cost:3,
+        keywords:[],
+        effect:"[Passive] This unit deals +1 damage to Rebel units. [Passive] Cannot be Disarmed.",
+        lore:"Stationed aboard capital ships and battle stations — trained to repel boarders and believe in the Empire's invincibility."
+    },
+    {
+        id:"e8", name:"Royal Guard (Emperor's Shadow)", faction:"empire", type:"Unit", subtype:"Elite",
+        art:"art-empire-unit", icon:"🔴",
+        hp:5, atk:4, fs:1, range:"Melee", slots:2, cost:6,
+        keywords:[],
+        effect:"[Passive] Darth Vader cannot be targeted by enemy units while this Royal Guard occupies an adjacent slot. [Reactive] Once per turn, when Darth Vader would take damage, reduce that damage by 2.",
+        lore:"Clad in crimson, sworn to silence. The Emperor's personal guard were among the most lethal soldiers in the galaxy — and the most forgotten."
+    },
+    {
+        id:"e9", name:"Probe Droid (Viper)", faction:"empire", type:"Unit", subtype:"Infantry",
+        art:"art-empire-unit", icon:"🤖",
+        hp:3, atk:2, fs:0, range:"Ranged", slots:1, cost:3,
+        keywords:["Droid"],
+        effect:"[On Deploy] Intel: look at your opponent's entire hand. [Active — Cost 2] Self-Destruct: this unit is destroyed; deal 4 damage to target unit or Location.",
+        lore:"Thousands of probe droids scattered across the galaxy — patient, silent, and deadly when cornered."
+    },
+    {
+        id:"e10", name:"AT-AT Driver", faction:"empire", type:"Unit", subtype:"Infantry",
+        art:"art-empire-unit", icon:"🪖",
+        hp:3, atk:2, fs:0, range:"Melee", slots:1, cost:3,
+        keywords:["Is Pilot"],
+        effect:"[Passive] AT-AT Walker cards cost 1 less Force. [Passive] While piloting an AT-AT, this unit gains +1 ATK.",
+        lore:"Trained to pilot the Empire's most terrifying ground weapon — and specifically trained not to think about what a tow cable could do."
+    },
+
+    // ═══════════════════════════════════════════
+    // EMPIRE — LOCATIONS
+    // ═══════════════════════════════════════════
+    {
+        id:"e11", name:"Death Star Superlaser Control", faction:"empire", type:"Location", subtype:"Location",
+        art:"art-empire-location", icon:"💀",
+        dur:10, cost:5,
+        keywords:["Legendary"],
+        effect:"[Passive] While this location stands, all Empire units gain +1 ATK. [Active — Cost 6, Once per game] FIRE: destroy target enemy Location immediately and deal 5 damage to the enemy HQ. You must have Tarkin or Vader on the field to activate this ability.",
+        lore:"The overbridge where the Death Star's superlaser was aimed and fired. A room that smelled of fear and imperial certainty."
+    },
+    {
+        id:"e12", name:"Imperial Detention Block AA-23", faction:"empire", type:"Location", subtype:"Location",
+        art:"art-empire-location", icon:"🔒",
+        dur:8, cost:3,
+        effect:"[Passive] At the start of your turn, Suppress one enemy unit of your choice for 1 turn. [Active — Cost 3] Interrogation: deal 2 damage to target enemy unit and look at your opponent's hand.",
+        lore:"Level five. Detention block AA-23. The place that held a Princess, a hope, and a rescue mission that nearly fell apart at every step."
+    },
+    {
+        id:"e13", name:"Star Destroyer Hangar Bay", faction:"empire", type:"Location", subtype:"Location",
+        art:"art-empire-location", icon:"🏭",
+        dur:9, cost:3,
+        effect:"[Passive] TIE Fighter and TIE Interceptor cards cost 1 less Force. [Active — Cost 2] Launch Fighters: deploy one TIE Fighter from your deck or hand to the field immediately.",
+        lore:"The echoing steel bays of Imperial Star Destroyers launched wings of TIE fighters with clockwork Imperial efficiency."
+    },
+    {
+        id:"e14", name:"Imperial Intelligence Outpost", faction:"empire", type:"Location", subtype:"Location",
+        art:"art-empire-location", icon:"📡",
+        dur:7, cost:2,
+        effect:"[Passive] At the start of each of your turns, look at the top card of your opponent's deck (revealed to both players). [Active — Cost 2] Counter-Intel: discard the top 2 cards of your opponent's deck.",
+        lore:"The Empire's intelligence network was vast, efficient, and not above seeding disinformation into Rebel channels."
+    },
+
+    // ═══════════════════════════════════════════
+    // EMPIRE — VEHICLES
+    // ═══════════════════════════════════════════
+    {
+        id:"e15", name:"TIE Fighter", faction:"empire", type:"Vehicle", subtype:"Vehicle",
+        art:"art-empire-vehicle", icon:"🔳",
+        hp:3, atk:3, range:"Ranged", cost:4,
+        keywords:["Flying","Bound"],
+        effect:"[Passive] This vehicle costs 1 less Force (Bound discount). [Passive] Vehicle Hunter — doubles ATK vs Rebel Flying Vehicles. [Bound] Pilot destroyed with vehicle.",
+        lore:"Fast, fragile, and terrifyingly numerous — the TIE Fighter was the Empire's answer to the question of how to fill a sky with menace."
+    },
+    {
+        id:"e16", name:"TIE Advanced x1", faction:"empire", type:"Vehicle", subtype:"Vehicle",
+        art:"art-empire-vehicle", icon:"🔳",
+        hp:5, atk:5, range:"Ranged", cost:7,
+        keywords:["Flying","Legendary"],
+        effect:"[Passive] Can only be piloted by Darth Vader. Vader gains an additional +2 ATK and FS abilities while in this vehicle. [Passive] Vehicle Hunter. [Eject 3 — Vader only] Vader survives at 3 HP.",
+        lore:"Vader's personal craft — more dangerous, more shielded, and more feared than anything else in the sky over Yavin."
+    },
+    {
+        id:"e17", name:"AT-AT Walker", faction:"empire", type:"Vehicle", subtype:"Vehicle",
+        art:"art-empire-vehicle", icon:"🦖",
+        hp:10, atk:6, range:"Ranged", cost:8,
+        keywords:["Ground"],
+        effect:"[Passive] This vehicle cannot be targeted by Melee attacks. [Passive] At the start of your turn, deal 1 damage to all enemy Front Line units (trampling advance). [Bound] Pilot destroyed with vehicle; −1 Force Cost.",
+        lore:"The walking fortress of the Imperial ground assault — so massive that the Rebellion's best answer was a length of tow cable and a prayer."
+    },
+    {
+        id:"e18", name:"Imperial Shuttle (Lambda-class)", faction:"empire", type:"Vehicle", subtype:"Vehicle",
+        art:"art-empire-vehicle", icon:"🚀",
+        hp:4, atk:2, range:"Ranged", cost:4,
+        keywords:["Flying"],
+        effect:"[On Deploy] Choose one: draw 2 cards, OR gain 2 Force. [Passive] While this vehicle is on the field, Empire Location cards cost 1 less Force to deploy. [Eject 1]",
+        lore:"The distinctive delta-winged shuttle of Imperial dignitaries — the vehicle that carried both Vader and the Emperor across the galaxy."
+    },
+
+    // ═══════════════════════════════════════════
+    // EMPIRE — EQUIPMENT
+    // ═══════════════════════════════════════════
+    {
+        id:"e19", name:"E-11 Blaster Rifle", faction:"empire", type:"Equipment", subtype:"Equipment",
+        art:"art-empire-unit", icon:"🔫",
+        cost:2,
+        effect:"[Equip — 1 slot] +2 ATK, range becomes Ranged. [Passive] When this unit attacks, it may target any Front Line unit (ignoring adjacency rules for Melee).",
+        lore:"Standard-issue Imperial blaster. Accurate enough in theory. In practice, rebels seemed inexplicably immune."
+    },
+    {
+        id:"e20", name:"Stormtrooper Armor", faction:"empire", type:"Equipment", subtype:"Equipment",
+        art:"art-empire-unit", icon:"🪖",
+        cost:1,
+        effect:"[Equip — 1 slot] +2 HP. [Passive] This unit is immune to Stun. [Passive] Expose effects have no extra damage bonus on this unit.",
+        lore:"Instantly recognisable, surprisingly durable against everything except the story's protagonists."
+    },
+    {
+        id:"e21", name:"Lightsaber (Red)", faction:"empire", type:"Equipment", subtype:"Equipment",
+        art:"art-empire-unit", icon:"❤️",
+        cost:3,
+        effect:"[Equip — 1 slot — FS 2+ only] +3 ATK. [Passive] Attacks pierce Protect effects. [Passive] When this unit destroys an enemy unit, gain 1 Force.",
+        lore:"The crimson blade — forged through a ritual of pain and domination, a weapon that bends the kyber crystal to its user's will."
+    },
+    {
+        id:"e22", name:"Imperial Restraining Bolt", faction:"empire", type:"Equipment", subtype:"Equipment",
+        art:"art-empire-unit", icon:"⚙️",
+        cost:2,
+        effect:"[Equip on ENEMY Droid unit — 1 slot] Target enemy Droid unit is Suppressed and Immobilized permanently until this equipment is removed. You control when that unit attacks (Influence effect).",
+        lore:"A small disc. Absolute compliance. The Empire's simplest solution to the problem of machine autonomy."
+    },
+
+    // ═══════════════════════════════════════════
+    // FORCE POWERS (Neutral / Light / Dark)
+    // ═══════════════════════════════════════════
+    {
+        id:"f1", name:"Use the Force", faction:"force", type:"Force Power", subtype:"Force Power",
+        art:"art-force", icon:"✨",
+        fs:2, cost:3,
+        timing:"Prep", targeting:"Self",
+        keywords:["One-Use"],
+        effect:"The channelling unit gains +3 ATK and +2 HP until end of your next turn. If the channeller is Luke Skywalker, also draw 2 cards.",
+        lore:"'Let go, Luke. Trust me.' The moment a farm boy became something the galaxy hadn't seen in a generation."
+    },
+    {
+        id:"f2", name:"Mind Trick", faction:"force", type:"Force Power", subtype:"Force Power",
+        art:"art-force", icon:"🌀",
+        fs:2, cost:3,
+        timing:"Prep", targeting:"Influence",
+        keywords:["One-Use"],
+        effect:"Target enemy unit with FS 0 or 1 is placed under your control for 1 turn. It attacks a target of your choosing. It returns to its owner's control at end of the turn.",
+        lore:"'These aren't the droids you're looking for.' The weak-minded never knew what had happened to them."
+    },
+    {
+        id:"f3", name:"Force Push", faction:"force", type:"Force Power", subtype:"Force Power",
+        art:"art-force", icon:"💨",
+        fs:1, cost:2,
+        timing:"Attack", targeting:"Influence",
+        keywords:["One-Use","Reactive"],
+        effect:"Deal 2 damage to target unit and Immobilize it for 1 turn. If used as a reaction to an incoming attack, also negate that attack entirely.",
+        lore:"A wave of invisible force, raw and sudden — enough to send a soldier across the room and leave him wondering what hit him."
+    },
+    {
+        id:"f4", name:"Force Heal", faction:"force", type:"Force Power", subtype:"Force Power",
+        art:"art-force", icon:"💚",
+        fs:1, cost:2,
+        timing:"Prep", targeting:"Channel",
+        keywords:["Reusable"],
+        effect:"Restore 4 HP to target friendly unit (up to its base max). If channelled by a unit with FS 3, restore to full HP instead.",
+        lore:"The light side of the Force nurtures as much as it protects — a rare gift in a war that preferred weapons."
+    },
+    {
+        id:"f5", name:"Force Lightning", faction:"force", type:"Force Power", subtype:"Force Power",
+        art:"art-force", icon:"⚡",
+        fs:3, cost:4,
+        timing:"Attack", targeting:"Influence",
+        keywords:["One-Use","Reactive"],
+        effect:"Deal 4 damage to target unit. If the target has FS 2 or lower, also apply Corrupt for 2 turns. Can be used as a reaction to block an incoming attack — the attack is negated and the attacking unit takes 4 damage.",
+        lore:"The Emperor's most intimate expression of power — electricity generated not by machines, but by malice given form."
+    },
+    {
+        id:"f6", name:"Battle Meditation", faction:"force", type:"Force Power", subtype:"Force Power",
+        art:"art-force", icon:"🧘",
+        fs:2, cost:4,
+        timing:"Prep", targeting:"Channel",
+        keywords:["Reusable"],
+        effect:"All friendly units gain +1 ATK and +1 HP until end of your next turn. All enemy units are Suppressed until end of your current turn.",
+        lore:"Through the Force, a master could turn the tide of battle — not with a blade, but with clarity poured into a hundred soldiers at once."
+    },
+    {
+        id:"f7", name:"Saber Throw", faction:"force", type:"Force Power", subtype:"Force Power",
+        art:"art-force", icon:"🌀",
+        fs:2, cost:3,
+        timing:"Attack", targeting:"Influence",
+        keywords:["One-Use"],
+        effect:"Deal ATK damage to target unit (uses the channelling unit's ATK value). This attack bypasses Flying interception and Protect effects. The channelling unit cannot attack this turn.",
+        lore:"A lightsaber thrown with the Force — spinning through the air like a disc of light, impossible to intercept."
+    },
+    {
+        id:"f8", name:"Disrupt", faction:"force", type:"Force Power", subtype:"Force Power",
+        art:"art-force", icon:"🚫",
+        fs:1, cost:2,
+        timing:"Attack", targeting:"Influence",
+        keywords:["One-Use","Reactive"],
+        effect:"Cancel an opponent's Force Power mid-resolution. The cancelled Force Power is discarded. Draw 1 card.",
+        lore:"The Force can be turned against itself — a current redirected, a wave blocked. Every action has a counter-move."
+    },
+    ];
+
+    // State
+    let activeFilter = 'all';
+    let typeFilter = null;
+    let searchText = '';
+    let filterButtons = [];
+
+    function getFilteredCards() {
+    return CARDS.filter(c => {
+    const matchFaction = activeFilter === 'all'
+    || (activeFilter === 'rebel' && c.faction === 'rebel')
+    || (activeFilter === 'empire' && c.faction === 'empire')
+    || (activeFilter === 'force' && c.faction === 'force')
+    || (activeFilter === 'hq' && c.type === 'HQ');
+    const matchType = !typeFilter || c.type === typeFilter || c.subtype === typeFilter;
+    const matchSearch = !searchText
+    || c.name.toLowerCase().includes(searchText)
+    || (c.effect || '').toLowerCase().includes(searchText)
+    || (c.keywords || []).join(' ').toLowerCase().includes(searchText);
+    return matchFaction && matchType && matchSearch;
+});
+}
+
+    function setFilter(filter, btn) {
+    activeFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active','rebel-active','empire-active','force-active');
+});
+    if (filter === 'rebel') btn.classList.add('rebel-active');
+    else if (filter === 'empire') btn.classList.add('empire-active');
+    else if (filter === 'force') btn.classList.add('force-active');
+    else btn.classList.add('active');
+    renderCards();
+}
+
+    function setTypeFilter(type, btn) {
+    if (typeFilter === type) {
+    typeFilter = null;
+    btn.classList.remove('active');
+} else {
+    typeFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active','rebel-active','empire-active','force-active'));
+    btn.classList.add('active');
+}
+    renderCards();
+}
+
+    function searchCards(val) {
+    searchText = val.toLowerCase();
+    renderCards();
+}
+
+    function artClass(card) {
+    if (card.type === 'HQ') return 'art-hq';
+    if (card.faction === 'force') return 'art-force';
+    if (card.faction === 'rebel') {
+    if (card.type === 'Location') return 'art-rebel-location';
+    if (card.type === 'Vehicle') return 'art-rebel-vehicle';
+    if (card.subtype === 'Hero' || card.subtype === 'Villain') return 'art-rebel-hero';
+    return 'art-rebel-unit';
+}
+    if (card.faction === 'empire') {
+    if (card.type === 'Location') return 'art-empire-location';
+    if (card.type === 'Vehicle') return 'art-empire-vehicle';
+    return 'art-empire-unit';
+}
+    return '';
+}
+
+    function buildStatBox(label, value, cls) {
+    return `<div class="stat-box ${cls}"><span class="stat-label">${label}</span><span class="stat-value">${value}</span></div>`;
+}
+
+    // Safe text escape — prevents any card text from breaking HTML structure
+    function esc(str) {
+    if (!str && str !== 0) return '';
+    return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+    // Escape text but allow [TAG] spans through
+    function escEffect(str) {
+    if (!str) return '';
+    return esc(str).replace(/\[([^\]]+)\]/g, '<span class="effect-label">$1</span>');
+}
+
+    function escEffectBold(str) {
+    if (!str) return '';
+    return esc(str).replace(/\[([^\]]+)\]/g, '<strong style="color:var(--gold-dim)">[$1]</strong>');
+}
+
+    function buildCard(card) {
+    const factionClass = card.type === 'HQ' ? 'hq' : card.faction === 'force' ? 'force' : card.faction;
+
+    let statsHtml = '';
+    if (card.hp !== undefined) statsHtml += buildStatBox('HP',''+card.hp,'stat-hp');
+    if (card.atk !== undefined) statsHtml += buildStatBox('ATK',''+card.atk,'stat-atk');
+    if (card.fs !== undefined) statsHtml += buildStatBox('FS',''+card.fs,'stat-fs');
+    if (card.dur !== undefined) statsHtml += buildStatBox('DUR',''+card.dur,'stat-dur');
+    if (card.range) statsHtml += buildStatBox('RANGE', card.range === 'Ranged' ? 'RNG' : 'MEL','stat-range');
+    if (card.slots) statsHtml += buildStatBox('SLOTS',''+card.slots,'stat-slots');
+    if (card.timing) statsHtml += buildStatBox('TIMING', card.timing.substring(0,4).toUpperCase(),'stat-range');
+    const statsGrid = statsHtml ? `<div class="stats-grid">${statsHtml}</div>` : '';
+
+    const keywords = (card.keywords||[]).map(k => {
+    const cls = k==='Legendary' ? 'tag-legendary' : 'tag-keyword';
+    return `<span class="tag ${cls}">${esc(k)}</span>`;
+}).join('');
+
+    const factionTag = card.type !== 'HQ' && card.faction !== 'force'
+    ? `<span class="tag ${card.faction === 'rebel' ? 'tag-rebel' : 'tag-empire'}">${card.faction === 'rebel' ? 'Rebel' : 'Empire'}</span>` : '';
+
+    const typeTag = `<span class="tag tag-type">${esc(card.subtype || card.type)}</span>`;
+
+    let hqExtra = '';
+    if (card.type === 'HQ') {
+    const pct = ((card.dur - 20) / 10) * 100;
+    hqExtra = `<div class="hq-dur"><span class="hq-dur-label">DUR</span><div class="hq-dur-bar"><div class="hq-dur-fill" style="width:${Math.max(30,pct)}%"></div></div><span class="hq-dur-val">${card.dur}</span></div>`;
+}
+
+    const effectRaw = card.effect || '';
+    const effectPreview = escEffect(effectRaw.substring(0, 180)) + (effectRaw.length > 180 ? '…' : '');
+
+    const isArtFile = card.art && (card.art.includes('/') || card.art.includes('.'));
+    const artContent = isArtFile 
+        ? `<img src="${card.art}" class="card-art-img" alt="${esc(card.name)}">`
+        : `<span class="card-art-icon">${card.icon}</span>`;
+
+    return `<div class="card ${factionClass}" data-id="${card.id}" onclick="openModal(this.dataset.id)">
+      <div class="card-inner">
+        <div class="card-header">
+          <div class="card-name">${esc(card.name)}</div>
+          <div class="force-cost">${card.cost}</div>
+        </div>
+        <div class="card-art ${artClass(card)}">
+          ${artContent}
+        </div>
+        <div class="card-meta-row">${factionTag}${typeTag}${keywords}</div>
+        ${hqExtra}
+        ${statsGrid}
+        <div class="effect-text">${effectPreview}</div>
+        <div class="faction-stripe"></div>
+      </div>
+    </div>`;
+}
+
+    function renderCards() {
+    const filtered = getFilteredCards();
+    const grid = document.getElementById('card-grid');
+    document.getElementById('card-count').textContent = `${filtered.length} cards`;
+    grid.innerHTML = filtered.map(buildCard).join('');
+}
+
+    function openModal(id) {
+    const card = CARDS.find(c => c.id === id);
+    if (!card) return;
+
+    const factionClass = card.type === 'HQ' ? 'hq' : card.faction === 'force' ? 'force' : card.faction;
+
+    let statsHtml = '';
+    if (card.hp !== undefined) statsHtml += buildStatBox('HP',''+card.hp,'stat-hp');
+    if (card.atk !== undefined) statsHtml += buildStatBox('ATK',''+card.atk,'stat-atk');
+    if (card.fs !== undefined) statsHtml += buildStatBox('FS',''+card.fs,'stat-fs');
+    if (card.dur !== undefined) statsHtml += buildStatBox('DUR',''+card.dur,'stat-dur');
+    if (card.range) statsHtml += buildStatBox('RANGE', card.range === 'Ranged' ? 'RNG' : 'MEL','stat-range');
+    if (card.slots) statsHtml += buildStatBox('SLOTS',''+card.slots,'stat-slots');
+    if (card.cost !== undefined) statsHtml += buildStatBox('COST',''+card.cost,'stat-fs');
+    if (card.timing) statsHtml += buildStatBox('TIMING',card.timing.substring(0,4).toUpperCase(),'stat-range');
+
+    let hqSection = '';
+    if (card.type === 'HQ') {
+    hqSection = `
+      <div class="modal-effect"><div style="margin-bottom:8px;font-family:&quot;Share Tech Mono&quot;,monospace;font-size:10px;color:var(--gold-dim);letter-spacing:1px;">FACTION BONUS</div>${esc(card.factionBonus)}</div>
+      <div class="modal-effect"><div style="margin-bottom:8px;font-family:&quot;Share Tech Mono&quot;,monospace;font-size:10px;color:var(--gold-dim);letter-spacing:1px;">PASSIVE</div>${esc(card.passive)}</div>
+      <div class="modal-effect"><div style="margin-bottom:8px;font-family:&quot;Share Tech Mono&quot;,monospace;font-size:10px;color:var(--gold-dim);letter-spacing:1px;">ACTIVE</div>${esc(card.active)}</div>`;
+}
+
+    const keywords = (card.keywords||[]).map(k => {
+    const cls = k==='Legendary' ? 'tag-legendary' : 'tag-keyword';
+    return `<span class="tag ${cls}" style="margin-right:4px;">${esc(k)}</span>`;
+}).join('');
+
+    const nameColor = card.type==='HQ' ? 'var(--gold)' : card.faction==='rebel' ? '#E8E8E8' : card.faction==='empire' ? '#C8DCF0' : '#D4B0E8';
+    const factionTagModal = card.faction !== 'force' && card.type !== 'HQ'
+    ? `<span class="tag ${card.faction==='rebel'?'tag-rebel':'tag-empire'}">${card.faction==='rebel'?'Rebel Alliance':'Galactic Empire'}</span>` : '';
+
+    const isArtFile = card.art && (card.art.includes('/') || card.art.includes('.'));
+    const modalArtContent = isArtFile 
+        ? `<img src="${card.art}" class="modal-art-img" alt="${esc(card.name)}">`
+        : `<span class="modal-art-icon">${card.icon}</span>`;
+
+    document.getElementById('modal-body').innerHTML =
+    `<div class="${factionClass}"><div class="modal-art ${artClass(card)}">${modalArtContent}</div></div>
+    <div style="margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${factionTagModal}<span class="tag tag-type">${esc(card.subtype||card.type)}</span>${keywords}</div>
+    <h2 style="color:${nameColor};margin-top:12px;">${esc(card.name)}</h2>
+    <div class="modal-sub">${esc(card.type.toUpperCase())} &middot; FORCE COST: ${card.cost}</div>
+    <div class="modal-stats">${statsHtml}</div>
+    ${hqSection}
+    ${card.effect ? `<div class="modal-effect">${escEffectBold(card.effect)}</div>` : ''}
+    ${card.lore ? `<div class="modal-lore">&ldquo;${esc(card.lore)}&rdquo;</div>` : ''}
+    <div class="faction-stripe ${factionClass}" style="margin-top:20px;height:3px;border-radius:2px;"></div>`;
+
+    document.getElementById('modal').classList.add('open');
+}
+
+    function closeModal(e) {
+    if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+
+    function closeModalDirect() {
+    document.getElementById('modal').classList.remove('open');
+}
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+    // Initial render
+    renderCards();
+</script>
+</body>
+</html>
