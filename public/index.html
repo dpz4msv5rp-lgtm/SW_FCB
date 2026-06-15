@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Wars: Force Battles — Card Compendium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rebel-red: #C0392B;
+            --rebel-orange: #E67E22;
+            --empire-grey: #2C3E50;
+            --empire-blue: #1A252F;
+            --starfield: #060A10;
+            --gold: #F1C40F;
+            --gold-dim: #9A8019;
+            --text-bright: #ECF0F1;
+            --text-dim: #7F8C8D;
+            --card-bg: #0D1520;
+            --rebel-glow: rgba(192,57,43,0.3);
+            --empire-glow: rgba(44,62,80,0.6);
+            --force-purple: #8E44AD;
+            --bounty-gold: #B8860B;
+            --bounty-bronze: #CD7F32;
+            --republic-red: #9B2D30;
+            --republic-gold: #C9A227;
+            --cis-blue: #2C5F7C;
+            --cis-steel: #6E8CA0;
+            --njo-green: #2E8B6E;
+            --njo-silver: #A8C4BC;
+            --force-glow: rgba(142,68,173,0.35);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background: var(--starfield);
+            color: var(--text-bright);
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* STARFIELD BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                    radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.7) 0%, transparent 100%),
+                    radial-gradient(1px 1px at 75% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                    radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                    radial-gradient(1px 1px at 20% 85%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                    radial-gradient(1px 1px at 65% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                    radial-gradient(1.5px 1.5px at 45% 50%, rgba(255,255,255,0.8) 0%, transparent 100%),
+                    radial-gradient(1px 1px at 82% 25%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                    radial-gradient(1px 1px at 5% 55%, rgba(255,255,255,0.5) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* HEADER */
+        header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 48px 24px 32px;
+            border-bottom: 1px solid rgba(241,196,15,0.2);
+            background: linear-gradient(to bottom, rgba(6,10,16,0.95), rgba(6,10,16,0.7));
+        }
+        
+        .title-eyebrow {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--gold-dim);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 52px);
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(241,196,15,0.4), 0 0 60px rgba(241,196,15,0.15);
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(13px, 2vw, 18px);
+            font-weight: 400;
+            letter-spacing: 8px;
+            color: var(--rebel-orange);
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+        
+        .pack-meta {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-pill {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 4px 12px;
+            border-radius: 2px;
+        }
+        
+        /* FILTERS */
+        .filters {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(6,10,16,0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(241,196,15,0.1);
+            padding: 14px 24px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: transparent;
+            color: var(--text-dim);
+            padding: 6px 14px;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.15s;
+        }
+        
+        .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(241,196,15,0.08); }
+        .filter-btn.rebel-active { border-color: var(--rebel-red); color: var(--rebel-orange); background: rgba(192,57,43,0.1); }
+        .filter-btn.empire-active { border-color: #4A90D9; color: #4A90D9; background: rgba(74,144,217,0.08); }
+        .filter-btn.force-active { border-color: var(--force-purple); color: #B07FCC; background: rgba(142,68,173,0.1); }
+        .filter-btn.bounty-active { border-color: var(--bounty-bronze); color: #D4944A; background: rgba(205,127,50,0.12); }
+        .filter-btn.republic-active { border-color: var(--republic-red); color: #D98A8C; background: rgba(155,45,48,0.14); }
+        .filter-btn.cis-active { border-color: var(--cis-steel); color: #A9C3D4; background: rgba(44,95,124,0.14); }
+        .filter-btn.njo-active { border-color: var(--njo-green); color: var(--njo-silver); background: rgba(46,139,110,0.14); }
+        
+        .search-box {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--text-bright);
+            padding: 6px 14px;
+            border-radius: 2px;
+            outline: none;
+            width: 180px;
+        }
+        
+        .search-box::placeholder { color: var(--text-dim); }
+        .search-box:focus { border-color: var(--gold); }
+        
+        .card-count {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            margin-left: auto;
+            white-space: nowrap;
+        }
+        
+        /* GRID */
+        .grid {
+            position: relative;
+            z-index: 5;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 20px;
+            padding: 32px 24px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        
+        /* CARD */
+        .card {
+            position: relative;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+        
+        .card.rebel { box-shadow: 0 0 0 1px rgba(192,57,43,0.5), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.rebel:hover { box-shadow: 0 0 0 1px var(--rebel-red), 0 12px 32px rgba(192,57,43,0.25); }
+        
+        .card.empire { box-shadow: 0 0 0 1px rgba(74,144,217,0.4), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.empire:hover { box-shadow: 0 0 0 1px #4A90D9, 0 12px 32px rgba(74,144,217,0.2); }
+        
+        .card.force { box-shadow: 0 0 0 1px rgba(142,68,173,0.5), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.force:hover { box-shadow: 0 0 0 1px var(--force-purple), 0 12px 32px rgba(142,68,173,0.25); }
+        .card.bounty { box-shadow: 0 0 0 1px rgba(205,127,50,0.5), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.republic { box-shadow: 0 0 0 1px rgba(155,45,48,0.5), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.cis { box-shadow: 0 0 0 1px rgba(110,140,160,0.5), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.njo { box-shadow: 0 0 0 1px rgba(46,139,110,0.5), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.bounty:hover { box-shadow: 0 0 0 1px var(--bounty-bronze), 0 12px 32px rgba(205,127,50,0.25); }
+        .card.republic:hover { box-shadow: 0 0 0 1px var(--republic-red), 0 12px 32px rgba(155,45,48,0.28); }
+        .card.cis:hover { box-shadow: 0 0 0 1px var(--cis-steel), 0 12px 32px rgba(110,140,160,0.28); }
+        .card.njo:hover { box-shadow: 0 0 0 1px var(--njo-green), 0 12px 32px rgba(46,139,110,0.28); }
+        
+        .card.hq { box-shadow: 0 0 0 1px var(--gold-dim), 0 8px 24px rgba(0,0,0,0.6); }
+        .card.hq:hover { box-shadow: 0 0 0 2px var(--gold), 0 12px 32px rgba(241,196,15,0.2); }
+        
+        .card-inner {
+            background: var(--card-bg);
+            padding: 14px;
+            position: relative;
+        }
+        
+        /* Card header stripe */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .card-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.3;
+            text-transform: uppercase;
+            flex: 1;
+            margin-right: 8px;
+        }
+        
+        .rebel .card-name { color: #E8E8E8; }
+        .empire .card-name { color: #C8DCF0; }
+        .force .card-name { color: #D4B0E8; }
+        .bounty .card-name { color: #E8C49A; }
+        .republic .card-name { color: #E8B4B6; }
+        .cis .card-name { color: #B8D0DF; }
+        .njo .card-name { color: #B8E0D2; }
+        .hq .card-name { color: var(--gold); }
+        
+        .force-cost {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--gold);
+            background: rgba(241,196,15,0.08);
+            border: 1px solid var(--gold-dim);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        /* Art area — abstract starfield placeholder */
+        .card-art {
+            width: 100%;
+            height: 90px;
+            border-radius: 2px;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-art-icon {
+            font-size: 36px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+        }
+        /* On the light rebel metallic art, use a dark shadow so emoji icons stay legible */
+        .art-rebel-unit .card-art-icon,
+        .art-rebel-hero .card-art-icon,
+        .art-rebel-vehicle .card-art-icon,
+        .art-rebel-location .card-art-icon {
+            filter: drop-shadow(0 1px 3px rgba(0,0,0,0.55));
+        }
+        
+        /* type/faction row */
+        .card-meta-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 2px;
+        }
+        
+        .tag-type { background: rgba(255,255,255,0.06); color: var(--text-dim); border: 1px solid rgba(255,255,255,0.1); }
+        .tag-rebel { background: rgba(192,57,43,0.15); color: #E07070; border: 1px solid rgba(192,57,43,0.3); }
+        .tag-empire { background: rgba(74,144,217,0.12); color: #7AAAD4; border: 1px solid rgba(74,144,217,0.25); }
+        .tag-force-tag { background: rgba(142,68,173,0.15); color: #B08ACC; border: 1px solid rgba(142,68,173,0.3); }
+        .tag-bounty { background: rgba(205,127,50,0.15); color: #D4944A; border: 1px solid rgba(205,127,50,0.35); }
+        .tag-republic { background: rgba(155,45,48,0.16); color: #D98A8C; border: 1px solid rgba(155,45,48,0.4); }
+        .tag-cis { background: rgba(44,95,124,0.16); color: #A9C3D4; border: 1px solid rgba(110,140,160,0.4); }
+        .tag-njo { background: rgba(46,139,110,0.16); color: var(--njo-silver); border: 1px solid rgba(46,139,110,0.4); }
+        .tag-legendary { background: rgba(241,196,15,0.12); color: var(--gold); border: 1px solid rgba(241,196,15,0.3); }
+        .tag-keyword { background: rgba(46,204,113,0.1); color: #5DBA7F; border: 1px solid rgba(46,204,113,0.2); }
+        
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 2px;
+            text-align: center;
+            padding: 5px 4px;
+        }
+        
+        .stat-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 8px;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .stat-hp .stat-value { color: #2ECC71; }
+        .stat-atk .stat-value { color: #E74C3C; }
+        .stat-fs .stat-value { color: #9B59B6; }
+        .stat-dur .stat-value { color: #3498DB; }
+        .stat-range .stat-value { color: var(--text-bright); font-size: 9px; }
+        .stat-slots .stat-value { color: var(--gold); }
+        
+        /* Effect text */
+        .effect-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11.5px;
+            font-weight: 400;
+            color: rgba(236,240,241,0.75);
+            line-height: 1.5;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 8px;
+            margin-top: 4px;
+        }
+        
+        .effect-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: var(--gold-dim);
+            display: inline;
+            margin-right: 4px;
+        }
+        
+        /* Faction stripe at bottom */
+        .faction-stripe {
+            height: 3px;
+            margin-top: 12px;
+            border-radius: 0 0 2px 2px;
+        }
+        
+        .rebel .faction-stripe { background: linear-gradient(to right, var(--rebel-red), var(--rebel-orange)); }
+        .empire .faction-stripe { background: linear-gradient(to right, #1A252F, #4A90D9, #1A252F); }
+        .force .faction-stripe { background: linear-gradient(to right, #6C3483, var(--force-purple), #6C3483); }
+        .bounty .faction-stripe { background: linear-gradient(to right, #8B5A2B, var(--bounty-gold), #8B5A2B); }
+        .republic .faction-stripe { background: linear-gradient(to right, #6E1F22, var(--republic-gold), #6E1F22); }
+        .cis .faction-stripe { background: linear-gradient(to right, #1E3F52, var(--cis-steel), #1E3F52); }
+        .njo .faction-stripe { background: linear-gradient(to right, #1B5B47, var(--njo-green), #1B5B47); }
+        .hq .faction-stripe { background: linear-gradient(to right, var(--gold-dim), var(--gold), var(--gold-dim)); }
+        
+        /* ART backgrounds — themed per faction */
+        
+        /* REBEL — brushed white-metallic sheen */
+        .art-rebel-unit, .art-rebel-hero, .art-rebel-vehicle, .art-rebel-location {
+            background-color: #c2c8cf;
+            background-image:
+                    linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 22%),
+                    linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 62%),
+                    repeating-linear-gradient(100deg, rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 1px, rgba(120,130,140,0.10) 2px, rgba(120,130,140,0.10) 3px),
+                    linear-gradient(180deg, #e9edf1 0%, #aeb6bf 48%, #7f8893 100%);
+            background-blend-mode: screen, screen, overlay, normal;
+        }
+        /* tints to keep card types distinguishable on the silver */
+        .art-rebel-hero { box-shadow: inset 0 -40px 50px -30px rgba(230,126,34,0.55); }
+        .art-rebel-vehicle { box-shadow: inset 0 -40px 50px -30px rgba(41,128,185,0.55); }
+        .art-rebel-location { box-shadow: inset 0 -40px 50px -30px rgba(39,174,96,0.5); }
+        .art-rebel-unit { box-shadow: inset 0 -40px 50px -30px rgba(192,57,43,0.45); }
+        
+        /* EMPIRE — Death Star battle station over a starfield */
+        .art-empire-unit, .art-empire-vehicle, .art-empire-location {
+            background-color: #05080d;
+            background-image:
+                /* superlaser dish (concave eye) */
+                    radial-gradient(circle at 38% 38%, rgba(150,165,180,0.55) 0%, rgba(90,105,120,0.5) 14%, rgba(20,28,38,0.0) 16%),
+                    radial-gradient(circle at 40% 40%, rgba(10,14,20,0.9) 0%, rgba(10,14,20,0) 9%),
+                        /* equatorial trench line */
+                    linear-gradient(180deg, rgba(255,255,255,0) 49.2%, rgba(120,140,160,0.45) 50%, rgba(255,255,255,0) 50.8%),
+                        /* surface paneling */
+                    repeating-radial-gradient(circle at 50% 50%, rgba(120,140,160,0.05) 0px, rgba(120,140,160,0.05) 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px),
+                        /* the sphere body, lit from upper-left */
+                    radial-gradient(circle at 42% 40%, #6b7785 0%, #455160 30%, #2a323d 52%, #161c24 68%, #0a0e14 80%),
+                        /* starfield */
+                    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 0.4%),
+                    radial-gradient(circle at 88% 65%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 0.3%),
+                    radial-gradient(circle at 18% 78%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 0.3%),
+                    radial-gradient(circle at 70% 88%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 0.3%),
+                    linear-gradient(180deg, #05080d 0%, #02040a 100%);
+        }
+        .art-empire-vehicle { box-shadow: inset 0 -38px 46px -30px rgba(74,144,217,0.4); }
+        .art-empire-location { box-shadow: inset 0 -38px 46px -30px rgba(120,140,160,0.35); }
+        
+        /* BOUNTY HUNTER — Jabba's palace sandstone & torchlight */
+        .art-bounty {
+            background-color: #6b4a2b;
+            background-image:
+                /* torch glow rising from below */
+                    radial-gradient(ellipse at 50% 108%, rgba(230,150,40,0.55) 0%, rgba(180,100,30,0.25) 28%, rgba(0,0,0,0) 55%),
+                        /* carved horizontal stone courses */
+                    repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, rgba(255,220,170,0.04) 2px, rgba(255,220,170,0.04) 16px),
+                        /* vertical block seams, offset feel */
+                    repeating-linear-gradient(90deg, rgba(0,0,0,0.10) 0px, rgba(0,0,0,0.10) 1px, rgba(255,220,170,0.03) 2px, rgba(255,220,170,0.03) 40px),
+                        /* mottled sandstone */
+                    radial-gradient(circle at 25% 30%, rgba(150,100,55,0.4) 0%, rgba(0,0,0,0) 40%),
+                    radial-gradient(circle at 75% 60%, rgba(110,70,38,0.5) 0%, rgba(0,0,0,0) 45%),
+                    linear-gradient(180deg, #5a3d24 0%, #6b4a2b 45%, #3e2a18 100%);
+        }
+        
+        /* GALACTIC REPUBLIC — Coruscant Senate: bronze, marble, warm light */
+        .art-republic {
+            background-color: #3a2b22;
+            background-image:
+                /* warm Senate dome glow from above */
+                    radial-gradient(ellipse at 50% -10%, rgba(201,162,39,0.4) 0%, rgba(155,45,48,0.12) 40%, rgba(0,0,0,0) 70%),
+                        /* converging Senate-chamber pod columns (radial spokes) */
+                    repeating-conic-gradient(from 0deg at 50% 120%, rgba(255,220,150,0.05) 0deg, rgba(255,220,150,0.05) 2deg, rgba(0,0,0,0.10) 2deg, rgba(0,0,0,0.10) 5deg),
+                        /* polished marble veining */
+                    repeating-linear-gradient(115deg, rgba(255,240,210,0.05) 0px, rgba(255,240,210,0.05) 1px, rgba(0,0,0,0) 3px, rgba(0,0,0,0) 22px),
+                    radial-gradient(circle at 30% 35%, rgba(201,162,39,0.22) 0%, rgba(0,0,0,0) 45%),
+                    linear-gradient(180deg, #4a3526 0%, #3a2b22 50%, #241a14 100%);
+        }
+        .art-republic { box-shadow: inset 0 -36px 44px -30px rgba(201,162,39,0.35); }
+        
+        /* SEPARATIST / CIS — cold steel droid foundry: blue-grey plate, rivets, conveyor glow */
+        .art-cis {
+            background-color: #1b2730;
+            background-image:
+                /* cold foundry under-glow */
+                    radial-gradient(ellipse at 50% 112%, rgba(90,160,200,0.32) 0%, rgba(44,95,124,0.15) 30%, rgba(0,0,0,0) 60%),
+                        /* rivet rows */
+                    repeating-radial-gradient(circle at 12% 22%, rgba(180,200,215,0.18) 0px, rgba(180,200,215,0.18) 1.5px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 26px),
+                        /* horizontal steel plating seams */
+                    repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, rgba(150,175,195,0.05) 2px, rgba(150,175,195,0.05) 20px),
+                        /* diagonal brushed sheen */
+                    linear-gradient(125deg, rgba(180,200,215,0) 40%, rgba(180,200,215,0.18) 50%, rgba(180,200,215,0) 60%),
+                    linear-gradient(180deg, #243440 0%, #1b2730 50%, #0e161c 100%);
+        }
+        .art-cis { box-shadow: inset 0 -36px 44px -30px rgba(110,140,160,0.4); }
+        
+        
+        
+        /* FORCE — unchanged purple aura */
+        .art-force { background: radial-gradient(ellipse at 50% 80%, rgba(142,68,173,0.35) 0%, rgba(6,10,16,0.9) 70%); }
+        .art-hq { background: radial-gradient(ellipse at 50% 80%, rgba(241,196,15,0.2) 0%, rgba(6,10,16,0.9) 70%); }
+        
+        /* HQ special */
+        .hq-dur {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .hq-dur-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+        }
+        
+        .hq-dur-bar {
+            flex: 1;
+            height: 6px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .hq-dur-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--gold-dim), var(--gold));
+            border-radius: 3px;
+        }
+        
+        .hq-dur-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-overlay.open { display: flex; }
+        
+        .modal {
+            background: var(--card-bg);
+            border-radius: 6px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 28px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            font-size: 20px;
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            line-height: 1;
+        }
+        
+        .modal-close:hover { color: var(--gold); }
+        
+        .modal h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        
+        .modal-sub {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            margin-bottom: 18px;
+        }
+        
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        
+        .modal-stat {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 3px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+        
+        .modal-stat .stat-label { font-size: 9px; }
+        .modal-stat .stat-value { font-size: 16px; }
+        
+        .modal-effect {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 3px;
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(236,240,241,0.85);
+            margin-bottom: 14px;
+        }
+        
+        .modal-lore {
+            font-family: 'Rajdhani', sans-serif;
+            font-style: italic;
+            font-size: 12px;
+            color: var(--text-dim);
+            border-left: 2px solid rgba(241,196,15,0.2);
+            padding-left: 12px;
+            line-height: 1.6;
+        }
+        
+        /* Section dividers */
+        .section-header {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0 24px;
+            margin: 12px 0 0;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .section-title.rebel { color: var(--rebel-red); }
+        .section-title.empire { color: #4A90D9; }
+        .section-title.force-section { color: var(--force-purple); }
+        .section-title.hq-section { color: var(--gold); }
+        
+        .section-line { flex: 1; height: 1px; }
+        .section-line.rebel { background: linear-gradient(to right, rgba(192,57,43,0.4), transparent); }
+        .section-line.empire { background: linear-gradient(to right, rgba(74,144,217,0.3), transparent); }
+        .section-line.force-section { background: linear-gradient(to right, rgba(142,68,173,0.4), transparent); }
+        .section-line.hq-section { background: linear-gradient(to right, rgba(241,196,15,0.3), transparent); }
+        
+        /* Hidden */
+        .hidden { display: none !important; }
+        
+        /* scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--starfield); }
+        ::-webkit-scrollbar-thumb { background: rgba(241,196,15,0.2); border-radius: 2px; }
+        
+        /* ═══ NAVIGATION SHELL ═══ */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(6,10,16,0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(241,196,15,0.2);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(241,196,15,0.4);
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .brand span { color: var(--rebel-orange); }
+        .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .nav-tab {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: transparent;
+            color: var(--text-dim);
+            padding: 7px 16px;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.15s;
+        }
+        .nav-tab:hover { border-color: var(--gold); color: var(--gold); }
+        .nav-tab.active { border-color: var(--gold); color: var(--gold); background: rgba(241,196,15,0.1); }
+        
+        /* ═══ HOME / SET SELECTION ═══ */
+        .home-hero {
+            position: relative; z-index: 5;
+            text-align: center;
+            padding: 60px 24px 40px;
+        }
+        .home-hero .title-eyebrow {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px; letter-spacing: 6px;
+            color: var(--gold-dim); text-transform: uppercase; margin-bottom: 14px;
+        }
+        .home-hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(34px, 7vw, 72px);
+            font-weight: 900; letter-spacing: 8px;
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(241,196,15,0.4), 0 0 80px rgba(241,196,15,0.15);
+            line-height: 1; text-transform: uppercase;
+        }
+        .home-hero h1 .sub { display:block; color: var(--rebel-orange); font-size: 0.42em; letter-spacing: 12px; margin-top: 12px; }
+        
+        .selection-grid {
+            position: relative; z-index: 5;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 20px auto 60px;
+            padding: 0 24px;
+        }
+        .select-card {
+            border-radius: 8px;
+            padding: 32px 28px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: linear-gradient(160deg, rgba(13,21,32,0.9), rgba(6,10,16,0.95));
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+        }
+        .select-card:hover { transform: translateY(-6px); }
+        .select-card.set-newhope:hover { border-color: var(--rebel-red); box-shadow: 0 16px 48px rgba(192,57,43,0.25); }
+        .select-card.set-shadows:hover { border-color: var(--force-purple); box-shadow: 0 16px 48px rgba(142,68,173,0.3); }
+        .select-card.set-power:hover { border-color: var(--gold); box-shadow: 0 16px 48px rgba(241,196,15,0.25); }
+        .select-card.set-force-training:hover { border-color: #4CAF50; box-shadow: 0 16px 48px rgba(76,175,80,0.25); }
+        .select-card.set-most-wanted:hover { border-color: var(--bounty-bronze); box-shadow: 0 16px 48px rgba(205,127,50,0.25); }
+        .select-card.set-revenge-promo:hover { border-color: #C0392B; box-shadow: 0 16px 48px rgba(192,57,43,0.3); }
+        .select-card.set-dark-forces-promo:hover { border-color: #E67E22; box-shadow: 0 16px 48px rgba(230,126,34,0.3); }
+        .select-card.set-phantom-promo:hover { border-color: #CB4335; box-shadow: 0 16px 48px rgba(203,67,53,0.32); }
+        .select-card.set-return-jedi:hover { border-color: #16A085; box-shadow: 0 16px 48px rgba(22,160,133,0.3); }
+        .select-card.set-tales-galaxy:hover { border-color: #58D68D; box-shadow: 0 16px 48px rgba(88,214,141,0.25); }
+        .select-card.set-heir-empire:hover { border-color: #5DADE2; box-shadow: 0 16px 48px rgba(93,173,226,0.28); }
+        .select-card.set-phantom-menace:hover { border-color: var(--republic-gold); box-shadow: 0 16px 48px rgba(201,162,39,0.28); }
+        .select-card.set-new-jedi-order:hover { border-color: var(--njo-green); box-shadow: 0 16px 48px rgba(46,139,110,0.28); }
+        .select-card.set-deck-r:hover { border-color: var(--rebel-orange); box-shadow: 0 16px 48px rgba(230,126,34,0.25); }
+        .select-card.set-deck-e:hover { border-color: #4A90D9; box-shadow: 0 16px 48px rgba(74,144,217,0.25); }
+        .select-card.set-rules:hover { border-color: var(--gold); box-shadow: 0 16px 48px rgba(241,196,15,0.2); }
+        .select-card.set-esb:hover { border-color: #999; box-shadow: 0 16px 48px rgba(180,180,180,0.2); }
+        
+        .select-card .sc-kicker {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--text-dim); margin-bottom: 10px;
+        }
+        .select-card .sc-icon { font-size: 44px; margin-bottom: 14px; }
+        .select-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; line-height: 1.2; margin-bottom: 10px;
+        }
+        .set-newhope h2 { color: #E8A87C; }
+        .set-shadows h2 { color: #C09BD8; }
+        .set-power h2 { color: var(--gold); }
+        .set-force-training h2 { color: #81C784; }
+        .set-most-wanted h2 { color: #D4944A; }
+        .set-revenge-promo h2 { color: #E74C3C; }
+        .set-dark-forces-promo h2 { color: #E67E22; }
+        .set-phantom-promo h2 { color: #EC7063; }
+        .set-return-jedi h2 { color: #1ABC9C; }
+        .set-tales-galaxy h2 { color: #58D68D; }
+        .set-heir-empire h2 { color: #5DADE2; }
+        .set-phantom-menace h2 { color: var(--republic-gold); }
+        .set-new-jedi-order h2 { color: var(--njo-silver); }
+        .set-deck-r h2 { color: var(--rebel-orange); }
+        .set-deck-e h2 { color: #7AAAD4; }
+        .set-rules h2 { color: var(--gold); }
+        .set-esb h2 { color: #CCCCCC; }
+        .select-card p {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px; color: rgba(236,240,241,0.7);
+            line-height: 1.6; flex: 1;
+        }
+        .select-card .sc-meta {
+            margin-top: 16px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px; letter-spacing: 1px; color: var(--gold-dim);
+            display: flex; gap: 16px; flex-wrap: wrap;
+        }
+        .section-label {
+            position: relative; z-index: 5;
+            max-width: 1100px; margin: 0 auto; padding: 0 24px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+            color: var(--gold-dim);
+            border-bottom: 1px solid rgba(241,196,15,0.12);
+            padding-bottom: 8px; margin-bottom: 20px;
+        }
+        
+        /* ═══ DECK VIEW ═══ */
+        .deck-header {
+            position: relative; z-index: 5;
+            text-align: center; padding: 44px 24px 24px;
+        }
+        .deck-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(26px, 5vw, 44px); font-weight: 900;
+            letter-spacing: 5px; text-transform: uppercase; line-height: 1.1;
+        }
+        .deck-header.rebel h1 { color: var(--rebel-orange); text-shadow: 0 0 30px rgba(230,126,34,0.3); }
+        .deck-header.empire h1 { color: #4A90D9; text-shadow: 0 0 30px rgba(74,144,217,0.3); }
+        .deck-header .deck-sub {
+            font-family: 'Rajdhani', sans-serif; font-size: 16px;
+            color: rgba(236,240,241,0.7); max-width: 640px; margin: 14px auto 0; line-height: 1.6;
+        }
+        .deck-header .deck-release {
+            font-family: 'Share Tech Mono', monospace; font-size: 11px;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 6px;
+        }
+        .deck-stats-bar {
+            display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .deck-stat { text-align: center; }
+        .deck-stat .ds-num {
+            font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 700; color: var(--gold);
+        }
+        .deck-stat .ds-lbl {
+            font-family: 'Share Tech Mono', monospace; font-size: 9px;
+            letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase;
+        }
+        .deck-section-title {
+            position: relative; z-index: 5;
+            max-width: 1500px; margin: 24px auto 0; padding: 0 24px;
+            font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--gold-dim);
+            display: flex; align-items: center; gap: 14px;
+        }
+        .deck-section-title::after { content:''; flex:1; height:1px; background: rgba(241,196,15,0.15); }
+        
+        .quantity-badge {
+            position: absolute;
+            top: 8px; left: 8px;
+            background: rgba(241,196,15,0.92);
+            color: #060A10;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px; font-weight: 900;
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 6;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .card { position: relative; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'Share Tech Mono', monospace; font-size: 11px;
+            letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase;
+            cursor: pointer; margin: 0 0 4px 24px; padding-top: 16px;
+        }
+        .back-link:hover { color: var(--gold); }
+        .view { display: none; }
+        .view.active { display: block; }
+        
+        /* source line in modal */
+        .modal-source {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10.5px; line-height: 1.6;
+            color: var(--gold-dim);
+            background: rgba(241,196,15,0.05);
+            border: 1px solid rgba(241,196,15,0.15);
+            border-radius: 3px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .modal-source .ms-label {
+            color: var(--gold); letter-spacing: 2px; display:block; margin-bottom: 4px; font-size: 9px;
+        }
+        
+        /* ═══ RULEBOOK VIEW ═══ */
+        .rules-layout {
+            position: relative; z-index: 5;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        .rules-toc {
+            position: sticky;
+            top: 64px;
+            align-self: start;
+            padding: 28px 18px 28px 24px;
+            max-height: calc(100vh - 64px);
+            overflow-y: auto;
+            border-right: 1px solid rgba(241,196,15,0.12);
+        }
+        .rules-toc h3 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--gold-dim); margin-bottom: 14px;
+        }
+        .toc-link {
+            display: block;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px; font-weight: 600;
+            color: var(--text-dim);
+            padding: 6px 10px; margin-bottom: 2px;
+            border-left: 2px solid transparent;
+            cursor: pointer; text-decoration: none;
+            transition: all 0.15s;
+            border-radius: 0 3px 3px 0;
+        }
+        .toc-link:hover { color: var(--gold); background: rgba(241,196,15,0.05); border-left-color: var(--gold-dim); }
+        .toc-link.active { color: var(--gold); border-left-color: var(--gold); background: rgba(241,196,15,0.08); }
+        
+        .rules-content {
+            padding: 28px 32px 80px;
+            max-width: 820px;
+        }
+        .rules-content .rules-hero {
+            text-align: left; margin-bottom: 28px;
+            border-bottom: 1px solid rgba(241,196,15,0.15); padding-bottom: 20px;
+        }
+        .rules-content .rules-hero .eyebrow {
+            font-family: 'Share Tech Mono', monospace; font-size: 11px;
+            letter-spacing: 4px; color: var(--gold-dim); text-transform: uppercase; margin-bottom: 8px;
+        }
+        .rules-content .rules-hero h1 {
+            font-family: 'Orbitron', sans-serif; font-size: clamp(24px,4vw,38px);
+            font-weight: 900; letter-spacing: 3px; color: var(--gold);
+            text-shadow: 0 0 30px rgba(241,196,15,0.3); text-transform: uppercase;
+        }
+        .rules-content .rules-hero .ver {
+            font-family: 'Share Tech Mono', monospace; font-size: 11px;
+            color: var(--text-dim); margin-top: 8px; letter-spacing: 2px;
+        }
+        
+        .rule-section { margin-bottom: 36px; scroll-margin-top: 76px; }
+        .rule-section > h2 {
+            font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 700;
+            letter-spacing: 2px; color: var(--gold); text-transform: uppercase;
+            margin-bottom: 14px; padding-bottom: 8px;
+            border-bottom: 1px solid rgba(241,196,15,0.15);
+            display: flex; align-items: baseline; gap: 10px;
+        }
+        .rule-section > h2 .num {
+            font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--gold-dim);
+        }
+        .rule-section h3 {
+            font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700;
+            letter-spacing: 1px; color: var(--rebel-orange); text-transform: uppercase;
+            margin: 22px 0 10px;
+        }
+        .rule-section h4 {
+            font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 600;
+            letter-spacing: 1px; color: #C8DCF0; margin: 16px 0 8px;
+        }
+        .rule-section p {
+            font-family: 'Rajdhani', sans-serif; font-size: 15px; line-height: 1.7;
+            color: rgba(236,240,241,0.82); margin-bottom: 12px;
+        }
+        .rule-section ul { list-style: none; margin: 0 0 14px; padding: 0; }
+        .rule-section li {
+            font-family: 'Rajdhani', sans-serif; font-size: 15px; line-height: 1.65;
+            color: rgba(236,240,241,0.82);
+            padding: 4px 0 4px 20px; position: relative;
+        }
+        .rule-section li::before {
+            content: '▸'; position: absolute; left: 2px; color: var(--gold-dim); font-size: 12px; top: 6px;
+        }
+        .rule-section li strong, .rule-section p strong { color: var(--text-bright); font-weight: 600; }
+        
+        table.rule-table {
+            width: 100%; border-collapse: collapse; margin: 6px 0 18px;
+            font-family: 'Rajdhani', sans-serif; font-size: 14px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;
+        }
+        table.rule-table th {
+            background: rgba(241,196,15,0.08);
+            color: var(--gold); font-family: 'Share Tech Mono', monospace;
+            font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+            text-align: left; padding: 9px 12px; border-bottom: 1px solid rgba(241,196,15,0.2);
+        }
+        table.rule-table td {
+            padding: 9px 12px; color: rgba(236,240,241,0.82);
+            border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; line-height: 1.5;
+        }
+        table.rule-table tr:last-child td { border-bottom: none; }
+        table.rule-table tr:hover td { background: rgba(255,255,255,0.02); }
+        table.rule-table td:first-child { color: var(--text-bright); font-weight: 600; white-space: nowrap; }
+        
+        .rules-mobile-toc { display: none; }
+        
+        @media (max-width: 768px) {
+            .rules-layout { grid-template-columns: 1fr; }
+            .rules-toc { display: none; }
+            .rules-content { padding: 20px; }
+            table.rule-table { font-size: 12.5px; }
+            table.rule-table th, table.rule-table td { padding: 7px 8px; }
+        }
+        
+        
+        /* ═══ EVOLUTION CARD STAGES ═══ */
+        .evo-track {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(241,196,15,0.18);
+            border-radius: 4px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+        .evo-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px; letter-spacing: 2px;
+            color: var(--gold); margin-bottom: 10px;
+        }
+        .evo-stage {
+            border-left: 3px solid;
+            padding: 8px 0 8px 12px;
+            margin-bottom: 10px;
+        }
+        .evo-stage:last-child { margin-bottom: 0; }
+        .evo-stage-head {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px;
+        }
+        .evo-stage-num {
+            font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 900;
+            color: #06121f; width: 20px; height: 20px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .evo-stage-name {
+            font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        .evo-stage-stats {
+            font-family: 'Share Tech Mono', monospace; font-size: 10px;
+            color: var(--text-dim); margin-left: auto;
+        }
+        .evo-stage-effect {
+            font-family: 'Rajdhani', sans-serif; font-size: 12.5px; line-height: 1.55;
+            color: rgba(236,240,241,0.78);
+        }
+        .tag-evolution { background: rgba(155,89,182,0.18); color: #C39BD3; border: 1px solid rgba(155,89,182,0.4); }
+        .tag-duelist { background: rgba(46,204,113,0.14); color: #7FE3A8; border: 1px solid rgba(46,204,113,0.4); }
+        
+        
+        /* ═══ RULEBOOK VERSION SWITCHER ═══ */
+        .version-switcher {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin-top: 14px;
+        }
+        .vs-label {
+            font-family: 'Share Tech Mono', monospace; font-size: 10px;
+            letter-spacing: 1px; color: var(--text-dim); text-transform: uppercase;
+        }
+        .vs-btn {
+            font-family: 'Share Tech Mono', monospace; font-size: 11px;
+            letter-spacing: 1px; border: 1px solid rgba(255,255,255,0.18);
+            background: transparent; color: var(--text-dim);
+            padding: 4px 12px; cursor: pointer; border-radius: 2px; transition: all 0.15s;
+        }
+        .vs-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .vs-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(241,196,15,0.1); }
+        .vs-changes { margin-left: 6px; border-color: rgba(155,89,182,0.4); color: #C39BD3; }
+        .vs-changes:hover { border-color: var(--force-purple); color: #C39BD3; }
+        .vs-changes.active { background: rgba(155,89,182,0.15); border-color: var(--force-purple); color: #C39BD3; }
+        
+        .changelog {
+            margin-top: 16px;
+            border: 1px solid rgba(241,196,15,0.15);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.02);
+            padding: 6px 0;
+        }
+        .changelog-entry {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 9px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .changelog-entry:last-child { border-bottom: none; }
+        .cl-ver {
+            font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 700;
+            color: var(--gold); background: rgba(241,196,15,0.1);
+            border: 1px solid var(--gold-dim); border-radius: 3px;
+            padding: 2px 8px; flex-shrink: 0; min-width: 38px; text-align: center;
+        }
+        .cl-text {
+            font-family: 'Rajdhani', sans-serif; font-size: 13.5px; line-height: 1.6;
+            color: rgba(236,240,241,0.8);
+        }
+        .cl-text strong { color: var(--text-bright); }
+        
+        /* New-in-version content highlighting */
+        .new-badge {
+            font-family: 'Share Tech Mono', monospace; font-size: 8px;
+            letter-spacing: 1px; text-transform: uppercase;
+            background: rgba(155,89,182,0.2); color: #C39BD3;
+            border: 1px solid rgba(155,89,182,0.4); border-radius: 2px;
+            padding: 1px 5px; margin-left: 6px; vertical-align: middle;
+        }
+        .rule-new.changes-highlight {
+            background: rgba(155,89,182,0.08);
+            border-left: 3px solid var(--force-purple);
+            border-radius: 0 4px 4px 0;
+            padding-left: 12px; margin-left: -15px;
+        }
+        tr.rule-new.changes-highlight td { background: rgba(155,89,182,0.1); }
+        .rule-hidden { display: none !important; }
+        
+        
+        /* ═══ NAV DROPDOWNS ═══ */
+        .nav-item { position: relative; }
+        .nav-dropdown {
+            position: absolute; top: calc(100% + 6px); left: 0;
+            min-width: 240px; background: #0c1620;
+            border: 1px solid rgba(241,196,15,0.25);
+            border-radius: 6px; box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+            padding: 6px; z-index: 200; display: none;
+            flex-direction: column; gap: 2px;
+        }
+        .nav-item.open .nav-dropdown { display: flex; }
+        .nav-dd-link {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 8px 12px; border-radius: 4px;
+            font-family: 'Rajdhani', sans-serif; font-size: 13px;
+            color: var(--text-bright); text-decoration: none; cursor: pointer;
+            border: none; background: transparent; text-align: left; width: 100%;
+        }
+        .nav-dd-link:hover { background: rgba(241,196,15,0.1); color: var(--gold); }
+        .nav-dd-date {
+            font-family: 'Share Tech Mono', monospace; font-size: 10px;
+            color: var(--text-dim); white-space: nowrap; flex-shrink: 0;
+        }
+        .nav-dd-link:hover .nav-dd-date { color: var(--gold); }
+        .nav-dd-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 4px 2px; }
+        .nav-tab.has-dropdown::after { content: ' \25BE'; font-size: 9px; opacity: 0.6; margin-left: 2px; }
+    
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <div class="brand" onclick="showView('home')">FORCE <span>BATTLES</span></div>
+    <div class="nav-tabs">
+        <button class="nav-tab" id="tab-home" onclick="showView('home')">Home</button>
+        
+        <div class="nav-item" id="nav-boosters">
+            <button class="nav-tab has-dropdown" id="tab-boosters" onclick="toggleNavDropdown('nav-boosters')">Boosters</button>
+            <div class="nav-dropdown">
+                <button class="nav-dd-link" onclick="navGo(()=>showBrowse('all'))">All Cards <span class="nav-dd-date">Full Index</span></button>
+                <div class="nav-dd-divider"></div>
+                <button class="nav-dd-link" id="tab-newhope" onclick="navGo(()=>showBrowse('new-hope'))">A New Hope <span class="nav-dd-date">1977</span></button>
+                <button class="nav-dd-link" id="tab-shadows" onclick="navGo(()=>showBrowse('shadows'))">Shadows of the Empire <span class="nav-dd-date">1978</span></button>
+                <button class="nav-dd-link" id="tab-power" onclick="navGo(()=>showBrowse('power'))">Power of the Force <span class="nav-dd-date">Late 1978</span></button>
+                <button class="nav-dd-link" id="tab-force-training" onclick="navGo(()=>showBrowse('force-training'))">Force Training <span class="nav-dd-date">1980</span></button>
+                <button class="nav-dd-link" id="tab-most-wanted" onclick="navGo(()=>showBrowse('most-wanted'))">Most Wanted <span class="nav-dd-date">1982</span></button>
+                <button class="nav-dd-link" id="tab-return-jedi" onclick="navGo(()=>showBrowse('return-jedi'))">Return of the Jedi <span class="nav-dd-date">1983</span></button>
+                <button class="nav-dd-link" id="tab-tales-galaxy" onclick="navGo(()=>showBrowse('tales-galaxy'))">Tales of the Galaxy <span class="nav-dd-date">1985</span></button>
+                <button class="nav-dd-link" id="tab-heir-empire" onclick="navGo(()=>showBrowse('heir-empire'))">Heir to the Empire <span class="nav-dd-date">1991</span></button>
+                <button class="nav-dd-link" id="tab-phantom-menace" onclick="navGo(()=>showBrowse('phantom-menace'))">The Phantom Menace <span class="nav-dd-date">May 1999</span></button>
+                <button class="nav-dd-link" id="tab-new-jedi-order" onclick="navGo(()=>showBrowse('new-jedi-order'))">The New Jedi Order <span class="nav-dd-date">2000</span></button>
+                <button class="nav-dd-link" id="tab-attack-clones" onclick="navGo(()=>showBrowse('attack-clones'))">Children of Kamino <span class="nav-dd-date">May 2002</span></button>
+            </div>
+        </div>
+        
+        <div class="nav-item" id="nav-promo">
+            <button class="nav-tab has-dropdown" id="tab-promo" onclick="toggleNavDropdown('nav-promo')">Promo</button>
+            <div class="nav-dropdown">
+                <button class="nav-dd-link" id="tab-revenge-promo" onclick="navGo(()=>showBrowse('revenge-promo'))">Revenge of the Jedi <span class="nav-dd-date">Dec 1982</span></button>
+                <button class="nav-dd-link" id="tab-dark-forces-promo" onclick="navGo(()=>showBrowse('dark-forces-promo'))">Dark Forces <span class="nav-dd-date">1995</span></button>
+                <button class="nav-dd-link" id="tab-phantom-promo" onclick="navGo(()=>showBrowse('phantom-promo'))">The Phantom Menace <span class="nav-dd-date">Jan 1999</span></button>
+                <button class="nav-dd-link" id="tab-aotc-promo" onclick="navGo(()=>showBrowse('aotc-promo'))">Attack of the Clones <span class="nav-dd-date">Nov 2001</span></button>
+            </div>
+        </div>
+        
+        <div class="nav-item" id="nav-decks">
+            <button class="nav-tab has-dropdown" id="tab-decks" onclick="toggleNavDropdown('nav-decks')">Decks</button>
+            <div class="nav-dropdown">
+                <button class="nav-dd-link" onclick="navGo(()=>showView('decks'))">All Starter Decks <span class="nav-dd-date">Overview</span></button>
+                <div class="nav-dd-divider"></div>
+                <button class="nav-dd-link" onclick="navGo(()=>showDeck('rebellion-of-hope'))">Rebellion of Hope <span class="nav-dd-date">1977</span></button>
+                <button class="nav-dd-link" onclick="navGo(()=>showDeck('imperial-ambush'))">Imperial Ambush <span class="nav-dd-date">1977</span></button>
+                <button class="nav-dd-link" onclick="navGo(()=>showDeck('empire-strikes-back'))">The Empire Strikes Back <span class="nav-dd-date">Dec 1979</span></button>
+                <button class="nav-dd-link" onclick="navGo(()=>showDeck('rise-of-the-rebellion'))">Rise of the Rebellion <span class="nav-dd-date">1983</span></button>
+                <button class="nav-dd-link" onclick="navGo(()=>showDeck('fall-of-the-empire'))">Fall of the Empire <span class="nav-dd-date">1983</span></button>
+            </div>
+        </div>
+        
+        <button class="nav-tab" id="tab-rules" onclick="showView('rules')">Rulebook</button>
+        <button class="nav-tab" id="tab-play" onclick="showView('play');document.getElementById('tab-play').classList.add('active');if(window.PlayGame)PlayGame.open();">▶ Play</button>
+    </div>
+</nav>
+
+<!-- ═══ HOME VIEW ═══ -->
+<div class="view active" id="view-home">
+    <div class="home-hero">
+        <div class="title-eyebrow">The Official Card Compendium</div>
+        <h1>Star Wars<span class="sub">Force Battles</span></h1>
+    </div>
+    
+    <div class="section-label">Booster Sets</div>
+    <div class="selection-grid">
+        <div class="select-card set-newhope" onclick="showBrowse('new-hope')">
+            <div class="sc-kicker">Booster Pack #001 · 1977</div>
+            <div class="sc-icon">🌌</div>
+            <h2>A New Hope</h2>
+            <p>The Rebellion begins. Heroes of the Alliance, the might of the Empire, and the first stirrings of the Force — drawn straight from the film that started it all.</p>
+            <div class="sc-meta"><span id="count-newhope">— cards</span><span>4 HQ</span><span>Rebel · Empire</span></div>
+        </div>
+        <div class="select-card set-shadows" onclick="showBrowse('shadows')">
+            <div class="sc-kicker">Booster Pack #002 · 1978</div>
+            <div class="sc-icon">🌒</div>
+            <h2>Shadows of the Empire</h2>
+            <p>The hunt continues beyond the screen. The Kaiburr Crystal, the swamps of Mimban, bounty hunters and misfits — pulled from the earliest Star Wars novels and comics.</p>
+            <div class="sc-meta"><span id="count-shadows">— cards</span><span>2 HQ</span><span>EU 1978</span></div>
+        </div>
+        <div class="select-card set-power" onclick="showBrowse('power')">
+            <div class="sc-kicker">Booster Pack #003 · Late 1978</div>
+            <div class="sc-icon">🌟</div>
+            <h2>Power of the Force</h2>
+            <p>Life Day on Kashyyyk, the casino decks of the Wheel, the dragon-riders of Drexel — and the first appearance of a bounty hunter named Boba Fett. Sourced from the Holiday Special and Marvel #11–18.</p>
+            <div class="sc-meta"><span id="count-power">— cards</span><span>2 HQ</span><span>Holiday Special · Marvel</span></div>
+        </div>
+        <div class="select-card set-force-training" onclick="showBrowse('force-training')">
+            <div class="sc-kicker">Booster Pack #004 · 1980</div>
+            <div class="sc-icon">🌿</div>
+            <h2>Force Training</h2>
+            <p>The Empire Strikes Back — Yoda on Dagobah, the battle of Hoth, the bounty hunters, Cloud City and the revelation on Bespin. The full ESB card set.</p>
+            <div class="sc-meta"><span id="count-force-training">— cards</span><span>2 HQ</span><span>Episode V</span></div>
+        </div>
+        <div class="select-card set-most-wanted" onclick="showBrowse('most-wanted')">
+            <div class="sc-kicker">Booster Pack #005 · 1982</div>
+            <div class="sc-icon">💰</div>
+            <h2>Most Wanted</h2>
+            <p>The biggest set yet — 85 brand-new cards spanning Episodes IV and V, and the debut of the Bounty Hunter faction: Boba Fett, Bossk, IG-88, Dengar, Zuckuss, 4-LOM and more.</p>
+            <div class="sc-meta"><span id="count-most-wanted">— cards</span><span>3 HQ</span><span>Bounty Hunters</span></div>
+        </div>
+        <div class="select-card set-return-jedi" onclick="showBrowse('return-jedi')">
+            <div class="sc-kicker">Booster Pack #006 · 1983</div>
+            <div class="sc-icon">🌌</div>
+            <h2>Return of the Jedi</h2>
+            <p>The saga concludes. Jabba's palace and the Sarlacc, the Ewoks of Endor, the second Death Star, and the final confrontation in the Emperor's throne room. Three HQs — Rebel, Empire, and Jabba's Palace.</p>
+            <div class="sc-meta"><span id="count-return-jedi">— cards</span><span>3 HQ</span><span>Episode VI</span></div>
+        </div>
+        <div class="select-card set-tales-galaxy" onclick="showBrowse('tales-galaxy')">
+            <div class="sc-kicker">Booster Pack #007 · 1985</div>
+            <div class="sc-icon">🌲</div>
+            <h2>Tales of the Galaxy</h2>
+            <p>The Expanded Universe begins. Pre-ANH droid adventures from Star Wars: Droids, the Ewoks of Bright Tree Village before Endor's battle, Cindel and Noa from The Battle for Endor, and the smuggler days of Han and Lando.</p>
+            <div class="sc-meta"><span id="count-tales-galaxy">— cards</span><span>2 HQ</span><span>The EU Era</span></div>
+        </div>
+        <div class="select-card set-heir-empire" onclick="showBrowse('heir-empire')">
+            <div class="sc-kicker">Booster Pack #008 · 1991</div>
+            <div class="sc-icon">🧠</div>
+            <h2>Heir to the Empire</h2>
+            <p>The modern Expanded Universe is born. Set five years after Endor: Grand Admiral Thrawn, Mara Jade, the Reborn Emperor of Dark Empire, and evolving Luke &amp; Leia who become Jedi Master and Chancellor.</p>
+            <div class="sc-meta"><span id="count-heir-empire">— cards</span><span>2 HQ</span><span>2 Evolutions</span></div>
+        </div>
+        <div class="select-card set-phantom-menace" onclick="showBrowse('phantom-menace')">
+            <div class="sc-kicker">Booster Pack #009 · May 1999</div>
+            <div class="sc-icon">⚡</div>
+            <h2>The Phantom Menace</h2>
+            <p>The prequel era arrives. Two all-new factions — the Galactic Republic and the Separatist Alliance (CIS) — plus the Saber Battle system: Jedi and Sith duel one-on-one, and no one may interfere unless their card says so.</p>
+            <div class="sc-meta"><span id="count-phantom-menace">— cards</span><span>4 HQ</span><span>Rulebook 2.0</span></div>
+        </div>
+        <div class="select-card set-new-jedi-order" onclick="showBrowse('new-jedi-order')">
+            <div class="sc-kicker">Booster Pack #010 · 2000</div>
+            <div class="sc-icon">🌌</div>
+            <h2>The New Jedi Order</h2>
+            <p>Twenty-five years after Endor, the Yuuzhan Vong invade from beyond the galaxy — a Force-resistant new enemy among the Empire’s ranks of villains. Introduces dual-faction cards: Luke, Leia, and the next generation of Jedi belong to both the Rebel Alliance and the New Jedi Order at once.</p>
+            <div class="sc-meta"><span id="count-new-jedi-order">— cards</span><span>2 HQ</span><span>Rulebook 2.1</span></div>
+        </div>
+        <div class="select-card set-attack-clones" onclick="showBrowse('attack-clones')">
+            <div class="sc-kicker">Booster Pack #011 · May 2002</div>
+            <div class="sc-icon">🧬</div>
+            <h2>Children of Kamino</h2>
+            <p>The Clone Wars erupt. Mace Windu, Yoda, and Obi-Wan lead the Jedi into the Geonosis arena. Count Dooku commands the Separatist Council. Jango Fett's template seeds an army of millions — and one unaltered boy watches his father fall. Introduces Clone Synergy.</p>
+            <div class="sc-meta"><span id="count-attack-clones">— cards</span><span>2 HQ</span><span>Clone Synergy</span></div>
+        </div>
+    </div>
+    
+    <div class="section-label">Promotional Cards</div>
+    <div class="selection-grid">
+        <div class="select-card set-revenge-promo" onclick="showBrowse('revenge-promo')">
+            <div class="sc-kicker">Cinema Promo · December 1982</div>
+            <div class="sc-icon">⚔️</div>
+            <h2>Revenge of the Jedi</h2>
+            <p>Eight collector cards handed out with the teaser trailer, bearing the film's original — later abandoned — title. Limited to what the teaser revealed: Endor, the speeder chase, a new Death Star, and Luke's blue blade.</p>
+            <div class="sc-meta"><span id="count-revenge-promo">— cards</span><span>Teaser Promo</span><span>Original Title</span></div>
+        </div>
+        <div class="select-card set-dark-forces-promo" onclick="showBrowse('dark-forces-promo')">
+            <div class="sc-kicker">Video Game Promo · February 1995</div>
+            <div class="sc-icon">🎮</div>
+            <h2>Dark Forces</h2>
+            <p>Four cards promoting LucasArts' first first-person shooter. Meet Kyle Katarn and Jan Ors, and face the Empire's secret Dark Trooper Project and its mastermind, General Rom Mohc.</p>
+            <div class="sc-meta"><span id="count-dark-forces-promo">— cards</span><span>Game Promo</span><span>Kyle Katarn</span></div>
+        </div>
+        <div class="select-card set-phantom-promo" onclick="showBrowse('phantom-promo')">
+            <div class="sc-kicker">Cinema Promo · January 1999</div>
+            <div class="sc-icon">⚡</div>
+            <h2>The Phantom Menace</h2>
+            <p>Four cards heralding the prequel era, drawn from the record-breaking 1998 teaser. The Jedi Qui-Gon and a young Obi-Wan, the double-bladed Sith Darth Maul, and the Gungan Jar Jar Binks.</p>
+            <div class="sc-meta"><span id="count-phantom-promo">— cards</span><span>Teaser Promo</span><span>Episode I</span></div>
+        </div>
+        <div class="select-card set-aotc-promo" onclick="showBrowse('aotc-promo')">
+            <div class="sc-kicker">Cinema Promo · November 2001</div>
+            <div class="sc-icon">⚔️</div>
+            <h2>Attack of the Clones</h2>
+            <p>Four cards heralding Episode II. A brooding Anakin burning with raw power, the fallen Jedi Master Count Dooku, the Mandalorian template Jango Fett, and Senator Padmé Amidala fighting in the Geonosis arena.</p>
+            <div class="sc-meta"><span id="count-aotc-promo">— cards</span><span>Teaser Promo</span><span>Episode II</span></div>
+        </div>
+    </div>
+    
+    <div class="section-label">Preconstructed Starter Decks</div>
+    <div class="selection-grid">
+        <div class="select-card set-deck-r" onclick="showDeck('rebellion-of-hope')">
+            <div class="sc-kicker">Starter Deck · Rebel Alliance</div>
+            <div class="sc-icon">🔥</div>
+            <h2>Rebellion of Hope</h2>
+            <p>A ready-to-play Rebel deck built around heroes, starfighters and the spark of defiance. Includes 3 deck-exclusive cards.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>3 exclusives</span></div>
+        </div>
+        <div class="select-card set-deck-e" onclick="showDeck('imperial-ambush')">
+            <div class="sc-kicker">Starter Deck · Galactic Empire</div>
+            <div class="sc-icon">⚔️</div>
+            <h2>Imperial Ambush</h2>
+            <p>A ready-to-play Empire deck built to strike first and strike hard — control the board and crush hope before it spreads. Includes 3 deck-exclusive cards.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>3 exclusives</span></div>
+        </div>
+        <div class="select-card set-esb" onclick="showDeck('empire-strikes-back')">
+            <div class="sc-kicker">Promotional Starter Deck &middot; Late 1979</div>
+            <div class="sc-icon">🌑</div>
+            <h2>The Empire Strikes Back</h2>
+            <p>Released to herald the upcoming sequel. A punishing Imperial deck with Vader upgraded, AT-ATs stomping, probe droids hunting. Six exclusive preview cards.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>6 exclusives</span></div>
+        </div>
+        <div class="select-card set-deck-r" onclick="showDeck('rise-of-the-rebellion')">
+            <div class="sc-kicker">Saga Deck · Rebel Alliance</div>
+            <div class="sc-icon">🌅</div>
+            <h2>Rise of the Rebellion</h2>
+            <p>The heroes' journey across the whole trilogy — featuring an evolving Luke who grows from farm boy to Jedi Knight, Anakin's Force ghost, and the Han &amp; Chewie duo. Three exclusive cards.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>3 exclusives</span></div>
+        </div>
+        <div class="select-card set-deck-e" onclick="showDeck('fall-of-the-empire')">
+            <div class="sc-kicker">Saga Deck · Dark Side</div>
+            <div class="sc-icon">🌑</div>
+            <h2>Fall of the Empire</h2>
+            <p>The dark side's rise and ruin — featuring an evolving Vader spanning Episodes IV–VI, an unleashed Emperor, and a Dark Luke who never resisted the dark. Three exclusive cards.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>3 exclusives</span></div>
+        </div>
+    </div>
+    
+    <div class="section-label">Learn to Play</div>
+    <div class="selection-grid">
+        <div class="select-card set-rules" onclick="showView('rules')">
+            <div class="sc-kicker">Reference</div>
+            <div class="sc-icon">📖</div>
+            <h2>Official Rulebook</h2>
+            <p>Everything you need to play: the battlefield, card types, turn structure, the Force economy, deck-building rules, status effects, win conditions and a full keyword reference.</p>
+            <div class="sc-meta"><span>Version 2.1</span><span>Dual Factions</span></div>
+        </div>
+    </div>
+    <div style="height:60px"></div>
+</div>
+
+<!-- ═══ BROWSE VIEW ═══ -->
+<div class="view" id="view-browse">
+    <header style="position:relative;z-index:10;text-align:center;padding:36px 24px 24px;border-bottom:1px solid rgba(241,196,15,0.15);">
+        <div class="title-eyebrow" id="browse-eyebrow" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--gold-dim);text-transform:uppercase;margin-bottom:10px;"></div>
+        <h1 id="browse-title" style="font-family:'Orbitron',sans-serif;font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:5px;color:var(--gold);text-shadow:0 0 30px rgba(241,196,15,0.35);text-transform:uppercase;"></h1>
+        <div id="browse-subtitle" style="font-family:'Orbitron',sans-serif;font-size:clamp(12px,2vw,16px);letter-spacing:6px;color:var(--rebel-orange);margin-top:8px;text-transform:uppercase;"></div>
+    </header>
+    
+    <div class="filters" id="filters">
+        <span id="faction-filters"></span>
+        <span style="width:1px;height:20px;background:rgba(255,255,255,0.1);"></span>
+        <span id="type-filters"></span>
+        <input class="search-box" type="text" placeholder="Search cards..." oninput="searchCards(this.value)" />
+        <span class="card-count" id="card-count">0 cards</span>
+    </div>
+    
+    <div id="card-grid" class="grid"></div>
+    <div style="height:40px"></div>
+</div>
+
+<!-- ═══ DECKS LIST VIEW ═══ -->
+<div class="view" id="view-decks">
+    <div class="home-hero" style="padding:50px 24px 20px;">
+        <div class="title-eyebrow">Preconstructed Starter Decks</div>
+        <h1 style="font-size:clamp(28px,5vw,52px);letter-spacing:6px;">Starter Decks</h1>
+    </div>
+    <div class="selection-grid">
+        <div class="select-card set-deck-r" onclick="showDeck('rebellion-of-hope')">
+            <div class="sc-kicker">Starter Deck · Rebel Alliance</div>
+            <div class="sc-icon">🔥</div>
+            <h2>Rebellion of Hope</h2>
+            <p>Heroes, starfighters and defiance. Led by the Massassi Temple HQ, this deck rewards an aggressive board of named heroes and Rebel pilots.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>3 exclusives</span></div>
+        </div>
+        <div class="select-card set-deck-e" onclick="showDeck('imperial-ambush')">
+            <div class="sc-kicker">Starter Deck · Galactic Empire</div>
+            <div class="sc-icon">⚔️</div>
+            <h2>Imperial Ambush</h2>
+            <p>Strike first, strike hard. Led by the Death Star Command Deck HQ, this deck overwhelms with Force economy, board control and pre-emptive strikes.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>3 exclusives</span></div>
+        </div>
+        <div class="select-card set-esb" onclick="showDeck('empire-strikes-back')">
+            <div class="sc-kicker">Promotional Starter Deck &middot; Late 1979</div>
+            <div class="sc-icon">🌑</div>
+            <h2>The Empire Strikes Back</h2>
+            <p>A promotional Empire deck built to preview the upcoming sequel — Vader upgraded, AT-ATs stomping, probe droids hunting. Six exclusive preview cards included.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>6 exclusives</span></div>
+        </div>
+        <div class="select-card set-deck-r" onclick="showDeck('rise-of-the-rebellion')">
+            <div class="sc-kicker">Saga Deck · Rebel Alliance</div>
+            <div class="sc-icon">🌅</div>
+            <h2>Rise of the Rebellion</h2>
+            <p>The heroes' journey across the trilogy, led by the Massassi Temple. Features an evolving Luke, Anakin's Force ghost, and Han &amp; Chewie as one. Three exclusive cards.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>3 exclusives</span></div>
+        </div>
+        <div class="select-card set-deck-e" onclick="showDeck('fall-of-the-empire')">
+            <div class="sc-kicker">Saga Deck · Dark Side</div>
+            <div class="sc-icon">🌑</div>
+            <h2>Fall of the Empire</h2>
+            <p>The dark side ascendant, led by the Death Star II. Features an evolving Vader, an unleashed Emperor, and a Dark Luke. Three exclusive cards.</p>
+            <div class="sc-meta"><span>40 cards</span><span>1 HQ</span><span>3 exclusives</span></div>
+        </div>
+    </div>
+    <div style="height:60px"></div>
+</div>
+
+<!-- ═══ SINGLE DECK VIEW ═══ -->
+<div class="view" id="view-deck">
+    <div class="back-link" onclick="showView('decks')">← Back to decks</div>
+    <div class="deck-header" id="deck-header">
+        <div class="deck-release" id="deck-release"></div>
+        <h1 id="deck-title"></h1>
+        <div class="deck-sub" id="deck-sub"></div>
+        <div class="deck-stats-bar" id="deck-stats"></div>
+    </div>
+    <div id="deck-content"></div>
+    <div style="height:40px"></div>
+</div>
+
+<!-- ═══ RULEBOOK VIEW ═══ -->
+<div class="view" id="view-rules">
+    <div class="rules-layout">
+        <aside class="rules-toc" id="rules-toc">
+            <h3>Contents</h3>
+            <a class="toc-link" onclick="gotoRule('r-sec-1')">1 · Overview</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-2')">2 · The Battlefield</a>
+            <a class="toc-link rule-new" data-ver="2.1" onclick="gotoRule('r-sec-2b')">2.5 · Dual-Faction Cards</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-3')">3 · Card Types</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-4')">4 · Turn Structure</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-5')">5 · Force Economy</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-6')">6 · Deck Building</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-7')">7 · Status Effects</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-8')">8 · HQ Cards</a>
+            <a class="toc-link rule-new" data-ver="2.0" onclick="gotoRule('r-sec-8b')">8.5 · Saber Battles</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-9')">9 · Win Conditions</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-10')">10 · Keyword Reference</a>
+            <a class="toc-link" onclick="gotoRule('r-sec-11')">11 · Quick Reference</a>
+        </aside>
+        
+        <div class="rules-content">
+            <div class="rules-hero">
+                <div class="eyebrow">Star Wars: Force Battles</div>
+                <h1>Official Rulebook</h1>
+                <div class="ver" id="rules-ver-line">Version 2.1 · 2 Players · 40-Card Decks · Ages 12+</div>
+                <div class="version-switcher">
+                    <span class="vs-label">Rulebook version:</span>
+                    <button class="vs-btn" data-ver="1.0" onclick="setRulebookVersion('1.0', this)">1.0</button>
+                    <button class="vs-btn" data-ver="1.1" onclick="setRulebookVersion('1.1', this)">1.1</button>
+                    <button class="vs-btn" data-ver="1.2" onclick="setRulebookVersion('1.2', this)">1.2</button>
+                    <button class="vs-btn" data-ver="2.0" onclick="setRulebookVersion('2.0', this)">2.0</button>
+                    <button class="vs-btn active" data-ver="2.1" onclick="setRulebookVersion('2.1', this)">2.1</button>
+                    <button class="vs-btn vs-changes" onclick="toggleRuleChanges(this)">Highlight changes</button>
+                </div>
+                <div class="changelog" id="changelog">
+                    <div class="changelog-entry" data-ver="2.1">
+                        <span class="cl-ver">2.1</span>
+                        <span class="cl-text">Added <strong>dual-faction cards</strong> (new Section 2.5): a card may now list two factions at once, counting as a member of BOTH for HQ bonuses, faction-matching abilities, and deck-building — introduced by Luke, Leia, and the next generation of Jedi, who belong to both the Rebel Alliance and the new <strong>New Jedi Order</strong>. Added rules for <strong>Force-immune units</strong>: the invading <strong>Yuuzhan Vong</strong> (a new breed of Empire-aligned Villain) cannot be targeted by Force Powers or Influence of any kind.</span>
+                    </div>
+                    <div class="changelog-entry" data-ver="2.0">
+                        <span class="cl-ver">2.0</span>
+                        <span class="cl-text">Major update for the prequel era. Added two new factions — the <strong>Galactic Republic</strong> and the <strong>Separatist Alliance (CIS)</strong>. Introduced the <strong>Saber Battle</strong> system (new Section 8.5): Jedi-vs-Jedi/Sith duels are resolved separately, and <strong>no unit may interfere or use Influence in a Saber Battle unless its card explicitly allows it</strong> — normally only other <strong>Duelists</strong> can interfere, though a handful of specialist units (such as Captain Panaka or Maul's Probe Droid) can too. Added the <strong>Duelist</strong> keyword.</span>
+                    </div>
+                    <div class="changelog-entry" data-ver="1.2">
+                        <span class="cl-ver">1.2</span>
+                        <span class="cl-text">Added <strong>Evolution Cards</strong> (new Section 3.5) — units that transform between stages mid-game when conditions are met. Added the <strong>Evolution</strong> keyword to the reference. Clarified that an evolving unit keeps its damage and attached equipment when it changes stage. Added the <strong>Redeemable</strong> keyword (carried by every Darth Vader unit) to mark valid targets for redemption and mercy effects.</span>
+                    </div>
+                    <div class="changelog-entry" data-ver="1.1">
+                        <span class="cl-ver">1.1</span>
+                        <span class="cl-text"><strong>Defenders now block instead of trading blows:</strong> an attacked unit no longer strikes back — it reduces the incoming damage by <strong>half its ATK</strong> (rounded down), and an attack always lands for at least 1. The attacker takes no damage in return (see Section 4.3). Removed all fixed stat value ranges except Force Sensitivity (which remains 0–3). Location Durability and HQ Durability are now set by the card. Clarified that the faction bonus is printed on each HQ card rather than fixed per faction; dropped the Jedi Order and Sith as standalone deck factions.</span>
+                    </div>
+                    <div class="changelog-entry" data-ver="1.0">
+                        <span class="cl-ver">1.0</span>
+                        <span class="cl-text">Initial release of the Star Wars: Force Battles rulebook.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 1 -->
+            <section class="rule-section" id="r-sec-1">
+                <h2><span class="num">01</span> Overview</h2>
+                <p>Star Wars: Force Battles is a two-player strategic card game in which each player builds a battlefield using Units, Locations, Vehicles, Equipment, and Force Powers. The goal is to destroy your opponent's HQ before they destroy yours.</p>
+                <p>Each player constructs a 40-card deck and chooses one HQ card separately. Factions such as the Rebel Alliance, Galactic Empire, and Bounty Hunters each have their own playstyle and synergies, alongside neutral Force Power cards that any Force-sensitive unit can channel.</p>
+            </section>
+            
+            <!-- 2 -->
+            <section class="rule-section" id="r-sec-2">
+                <h2><span class="num">02</span> The Battlefield</h2>
+                <p>Each player controls a personal battlefield with three zones, arranged from closest to farthest from the opponent:</p>
+                <table class="rule-table">
+                    <thead><tr><th>Zone</th><th>Capacity</th><th>Rules</th></tr></thead>
+                    <tbody>
+                    <tr><td>Front Line</td><td>4 Units max</td><td>Units only. Primary combat zone.</td></tr>
+                    <tr><td>Support Line</td><td>3 Locations max</td><td>Locations (buildings) only. Cannot attack. Reachable by a ground unit only once the Front Line is empty, or directly by a Flying unit.</td></tr>
+                    <tr><td>HQ</td><td>1 card</td><td>Your base. Chosen before the game. Attackable only once <strong>every enemy unit and building has been destroyed</strong>. If destroyed, you lose.</td></tr>
+                    </tbody>
+                </table>
+                <p>These three zones form defensive <strong>layers</strong> — units shield the buildings, and the buildings shield the HQ. A ground unit can only reach the outermost layer that still has a card in it: it must clear the Front Line before it can strike Locations, and clear both the Front Line and the Support Line before it can reach the HQ.</p>
+                <p><strong>Flying units skip one layer.</strong> While enemy units stand, a Flying unit bypasses the Front Line and strikes the buildings on the Support Line directly. Once only buildings remain, it skips through that layer to attack the HQ. A Flying unit never skips two layers at once, so it cannot reach the HQ while enemy units are still on the board.</p>
+            </section>
+            
+            <!-- 2.5 DUAL-FACTION CARDS (new in 2.1) -->
+            <section class="rule-section" id="r-sec-2b">
+                <div class="rule-new" data-ver="2.1">
+                    <h2><span class="num">2.5</span> Dual-Faction Cards <span class="new-badge">New in 2.1</span></h2>
+                    <p>Some cards — beginning with Luke Skywalker, Leia, and the students of the New Jedi Order — belong to <strong>two factions at once</strong>. Their card lists both factions together (for example, "Rebel / New Jedi Order").</p>
+                    <ul>
+                        <li><strong>Counts as both, fully.</strong> A dual-faction card is simultaneously a full member of each listed faction. It receives the Faction Bonus from an HQ matching <em>either</em> faction, and any "while a friendly [Faction] unit is on the field" effect sees it as belonging to that faction.</li>
+                        <li><strong>HQ synergy.</strong> If you control HQs or effects tied to both of a card's factions, it benefits from both simultaneously — there is no need to choose. The Jedi Praxeum HQ, for example, is itself dual-faction (Rebel / New Jedi Order) and its Faction Bonus applies to both.</li>
+                        <li><strong>Deck building.</strong> A dual-faction card counts as a single card toward your 40-card deck and copy limits, as normal. It may be included in a deck built around either (or both) of its factions.</li>
+                        <li><strong>Visual reference.</strong> A dual-faction card displays both faction tags. Its card art and border color reflect its <em>primary</em> (first-listed) faction only — this is a visual choice and has no rules effect.</li>
+                    </ul>
+                    
+                    <h3>2.5.1 Force-Immune Units</h3>
+                    <p>The Yuuzhan Vong introduce a new defensive trait: certain units are <strong>Devoid of the Force</strong>. A unit with this trait cannot be targeted by Force Powers, Mind Trick, or any Influence effect, friendly or enemy — to the Force, such a unit simply does not exist. This is printed explicitly on each such card and is not a keyword by itself, since its exact wording can vary slightly by card.</p>
+                </div>
+            </section>
+            
+            <!-- 3 -->
+            <section class="rule-section" id="r-sec-3">
+                <h2><span class="num">03</span> Card Types</h2>
+                
+                <h3>3.1 Unit Cards</h3>
+                <p>Units are placed on the Front Line. They attack, defend, and channel Force Powers.</p>
+                <table class="rule-table">
+                    <thead><tr><th>Stat</th><th>Description</th></tr></thead>
+                    <tbody>
+                    <tr><td>HP (Health)</td><td>Damage capacity. Unit is destroyed when HP reaches 0.</td></tr>
+                    <tr><td>ATK (Attack)</td><td>Damage dealt when attacking.</td></tr>
+                    <tr><td>FS (Force Sensitivity)</td><td>Rated 0–3. Determines which Force Powers this unit can channel.</td></tr>
+                    <tr><td>Range</td><td>Melee or Ranged. Determines valid attack targets.</td></tr>
+                    <tr><td>Is Pilot</td><td>Yes/No. Pilots can mount Vehicle cards.</td></tr>
+                    <tr><td>Equip Slots</td><td>Number of Equipment cards the unit can hold (1 or 2). Vehicles use both slots.</td></tr>
+                    </tbody>
+                </table>
+                
+                <h4>Unit Types</h4>
+                <ul>
+                    <li><strong>Infantry</strong> — 1 equipment slot.</li>
+                    <li><strong>Elite</strong> — 2 equipment slots.</li>
+                    <li><strong>Hero / Villain</strong> — 2 equipment slots. Named characters (e.g. Luke Skywalker, Darth Vader).</li>
+                    <li><strong>Droid</strong> — 1 equipment slot. FS is always 0. Immune to all Force Power targeting (friendly and enemy).</li>
+                </ul>
+                
+                <h4>Range Rules</h4>
+                <ul>
+                    <li><strong>Melee</strong> — Can only attack the unit directly opposite, or an adjacent unit if that slot is empty.</li>
+                    <li><strong>Ranged</strong> — Can target any unit on the front line, or fire over an empty front line to hit a Location.</li>
+                </ul>
+                
+                <h4>Force Sensitivity (FS)</h4>
+                <table class="rule-table">
+                    <thead><tr><th>FS</th><th>Effect</th></tr></thead>
+                    <tbody>
+                    <tr><td>0</td><td>Non-sensitive. Cannot use friendly Force Powers. Can still be targeted by enemy Force Powers.</td></tr>
+                    <tr><td>1</td><td>Attuned. Can trigger Force Powers marked FS 1+.</td></tr>
+                    <tr><td>2</td><td>Strong. Can trigger FS 2+ powers. Force Powers used on this unit deal +1 effect.</td></tr>
+                    <tr><td>3</td><td>Master. Can trigger any Force Power. Immune to enemy Force Powers unless attacker also has FS 3.</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3>3.2 Location Cards</h3>
+                <p>Locations are placed on the Support Line. They provide buffs, debuffs, spawn specific units, and sometimes deal damage via Active abilities.</p>
+                <table class="rule-table">
+                    <thead><tr><th>Stat / Field</th><th>Description</th></tr></thead>
+                    <tbody>
+                    <tr><td>Durability (DUR)</td><td>Functions like HP. No fixed range — set by the card. A building is only reachable once the Front Line is empty (by a ground unit) or directly by a Flying unit.</td></tr>
+                    <tr><td>Spawn (optional)</td><td>Lists unit types or factions that can be deployed directly from this location, sometimes at reduced cost.</td></tr>
+                    <tr><td>Effect: Passive</td><td>Always active while the location stands.</td></tr>
+                    <tr><td>Effect: Triggered</td><td>Activates when a condition is met (e.g. on unit death, on deploy).</td></tr>
+                    <tr><td>Effect: Active</td><td>Costs Force to activate during your Action phase. E.g. turbolasers, shields.</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3>3.3 Vehicle &amp; Equipment Cards</h3>
+                <p>Equipment and Vehicles are attached to a Unit during the Deploy phase. Equipment occupies one slot; Vehicles occupy both slots and fully transform the unit.</p>
+                <h4>Vehicle Rules</h4>
+                <ul>
+                    <li><strong>HP, ATK, and Range</strong> are replaced by the Vehicle's stats.</li>
+                    <li><strong>Pilot's FS and Combat</strong> are retained and added as bonuses on top.</li>
+                    <li>The pilot's faction, keyword tags, and abilities carry over.</li>
+                    <li><strong>Subtypes:</strong> Ground or Flying.</li>
+                </ul>
+                <h4>Flying vs Ground</h4>
+                <table class="rule-table">
+                    <thead><tr><th>Attacker</th><th>vs Ground</th><th>vs Flying</th><th>vs Location (building)</th><th>vs HQ</th></tr></thead>
+                    <tbody>
+                    <tr><td>Melee Ground</td><td>✓</td><td>✗</td><td>Only if Front Line empty</td><td>Only if Front Line &amp; Support empty</td></tr>
+                    <tr><td>Ranged Ground</td><td>✓</td><td>✓</td><td>Only if Front Line empty</td><td>Only if Front Line &amp; Support empty</td></tr>
+                    <tr><td>Melee Flying</td><td>✓</td><td>✓</td><td>✓ Directly (skips the unit layer)</td><td>Only once all enemy units are gone</td></tr>
+                    <tr><td>Ranged Flying</td><td>✓</td><td>✓</td><td>✓ Directly (skips the unit layer)</td><td>Only once all enemy units are gone</td></tr>
+                    </tbody>
+                </table>
+                <p>A Flying unit <strong>can be intercepted</strong> — if the opponent has a Flying unit, it may take the hit as a reaction.</p>
+                <h4>Ejection</h4>
+                <table class="rule-table">
+                    <thead><tr><th>Tag</th><th>Meaning</th></tr></thead>
+                    <tbody>
+                    <tr><td>Eject</td><td>When the vehicle is destroyed, pilot survives at 1 HP in the same slot.</td></tr>
+                    <tr><td>Eject X</td><td>Pilot survives at X HP.</td></tr>
+                    <tr><td>Bound</td><td>Pilot is destroyed with the vehicle. Grants −1 Force Cost discount.</td></tr>
+                    </tbody>
+                </table>
+                <p>If the ejected pilot's slot is occupied, they move to any open Front Line slot. If none are available, they are <strong>discarded</strong>.</p>
+                <p><strong>Leaving a vehicle.</strong> A pilot may also <em>choose</em> to dismount during its Action phase — unless the vehicle is <strong>Bound</strong>. Leaving counts as that unit's action for the turn: the vehicle is abandoned (sent to the discard pile) and the pilot returns to its own stats, unharmed, in the same slot.</p>
+                
+                <h3>3.4 Force Power Cards</h3>
+                <p>Force Powers are held in hand and played as one-time actions. They are not equipped — they are discarded or placed in the Force Pool after use.</p>
+                <h4>Activation Requirements</h4>
+                <p>Every Force Power has a required FS rating. To play it, you must have a unit on the Front Line that meets or exceeds that rating. That unit is the channel. A unit can only channel one Force Power per turn.</p>
+                <h4>Timing Tags</h4>
+                <table class="rule-table">
+                    <thead><tr><th>Tag</th><th>When it can be played</th></tr></thead>
+                    <tbody>
+                    <tr><td>Prep</td><td>During your Deploy phase, before attacks are declared.</td></tr>
+                    <tr><td>Attack</td><td>During your Action phase, or as a reaction to an incoming attack on either turn.</td></tr>
+                    <tr><td>On Summon</td><td>Triggers the moment a specific unit type enters the field.</td></tr>
+                    </tbody>
+                </table>
+                <h4>Targeting Types</h4>
+                <table class="rule-table">
+                    <thead><tr><th>Type</th><th>Meaning</th></tr></thead>
+                    <tbody>
+                    <tr><td>Self</td><td>Effect applies only to the channelling unit.</td></tr>
+                    <tr><td>Channel</td><td>Channeller directs effect to any friendly unit.</td></tr>
+                    <tr><td>Influence</td><td>Can target any unit on the field, friend or foe.</td></tr>
+                    </tbody>
+                </table>
+                <h4>After Use</h4>
+                <ul>
+                    <li><strong>One-Use</strong> — Discard immediately after resolving.</li>
+                    <li><strong>Reusable</strong> — Goes to the Force Pool zone beside your battlefield. Can be retrieved by HQ effects or other cards. The Force Pool is open information.</li>
+                </ul>
+                <h4>Effect Types</h4>
+                <table class="rule-table">
+                    <thead><tr><th>Effect</th><th>Description</th></tr></thead>
+                    <tbody>
+                    <tr><td>Destroy</td><td>Instantly remove a unit or location from play.</td></tr>
+                    <tr><td>Damage X</td><td>Deal X damage to a target.</td></tr>
+                    <tr><td>Heal X</td><td>Restore X HP to a target, up to its base maximum.</td></tr>
+                    <tr><td>Boost Stat</td><td>Permanently or temporarily raise a stat (duration on card).</td></tr>
+                    <tr><td>Protect</td><td>Negate the next instance of damage or destruction on a unit.</td></tr>
+                    <tr><td>Move</td><td>Reposition a unit. Counts as that unit's move for the turn.</td></tr>
+                    <tr><td>Influence</td><td>Force an enemy unit to attack a target of your choosing.</td></tr>
+                    <tr><td>Reduce Cost</td><td>Lower the Force Cost of the next card you deploy this turn.</td></tr>
+                    <tr><td>Summon</td><td>Pull a specific card from your deck to field or hand.</td></tr>
+                    <tr><td>Disrupt</td><td>Cancel an opponent's Force Power mid-resolution.</td></tr>
+                    </tbody>
+                </table>
+                
+                <div class="rule-new" data-ver="1.2">
+                    <h3>3.5 Evolution Cards <span class="new-badge">New in 1.2</span></h3>
+                    <p>Evolution cards are Units that <strong>transform between stages</strong> during a game, representing a character's growth or descent across the saga. An Evolution card carries the <strong>Evolution</strong> keyword and lists two or more numbered stages on the card.</p>
+                    <ul>
+                        <li><strong>Starting stage.</strong> An Evolution unit always enters play at Stage 1, using that stage's stats and abilities.</li>
+                        <li><strong>Evolve conditions.</strong> Each stage lists the condition that triggers evolution to the next stage (for example: "after this unit destroys a Villain," or "while a specific enemy is on the field"). When the condition is met, the unit evolves at the point stated on the card — usually the start of your next turn.</li>
+                        <li><strong>Carrying over.</strong> When a unit evolves, it <strong>keeps any attached Equipment and any status effects</strong>, and it stays in the same Front Line slot. It does <strong>not</strong> count as a newly deployed unit (so it does not re-trigger "On Deploy" effects).</li>
+                        <li><strong>Healing on evolve.</strong> Evolving sets the unit to the <strong>full HP of its new stage</strong>. (Stages generally have higher HP, so this is usually a heal; a unit cannot be reduced below its current damage by evolving.)</li>
+                        <li><strong>One direction.</strong> Evolution only moves forward through the listed stages. A unit never reverts to an earlier stage unless a card explicitly says so.</li>
+                        <li><strong>Final stages and weaknesses.</strong> A later stage may introduce new abilities <em>or</em> new vulnerabilities (a "Weakness" line). Read the final stage carefully — some evolutions carry the seed of the character's downfall.</li>
+                        <li><strong>Deck building.</strong> An Evolution card counts as a single card for the 40-card deck and copy limits. Legendary Evolution cards are still limited to 1 copy.</li>
+                    </ul>
+                    <p>Example: <em>Luke Skywalker (Evolution)</em> begins as a Stage 1 Farm Boy. Once he has a Lightsaber equipped and the Force has been used, he becomes a Stage 2 Rebel Pilot; after he overcomes a Villain, he becomes a Stage 3 Jedi Knight — gaining stats and abilities at each step.</p>
+                </div>
+            </section>
+            
+            <!-- 4 -->
+            <section class="rule-section" id="r-sec-4">
+                <h2><span class="num">04</span> Turn Structure</h2>
+                <p>Each turn has four phases, resolved in order:</p>
+                <table class="rule-table">
+                    <thead><tr><th>Phase</th><th>Name</th><th>What happens</th></tr></thead>
+                    <tbody>
+                    <tr><td>1</td><td>Draw</td><td>Draw 2 cards from your deck.</td></tr>
+                    <tr><td>2</td><td>Deploy</td><td>Play any number of cards by spending Force. Prep Force Powers may be used here.</td></tr>
+                    <tr><td>3</td><td>Action</td><td>Each unit may: attack an opposing unit, attack a building (if the Front Line is clear, or with a Flying unit), attack the HQ (only once every enemy unit and building is destroyed), activate a special ability, OR channel a Force Power (prevents attacking this turn).</td></tr>
+                    <tr><td>4</td><td>End</td><td>Discard down to 7 cards if over hand limit. Pass to opponent.</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3>4.1 First Turn Rules</h3>
+                <ul>
+                    <li>Both players draw 5 cards.</li>
+                    <li>Decide who goes first (coin flip, highest FS unit revealed, etc.).</li>
+                    <li>First turn: Deploy phase only — no attacks, no Force Powers, no repositioning.</li>
+                    <li>Both players start with 5 Force, gaining +1 per turn.</li>
+                </ul>
+                
+                <h3>4.2 Repositioning</h3>
+                <p>Once per turn, during the Action phase, a unit may move to another open Front Line slot instead of attacking. This counts as that unit's action for the turn.</p>
+                <ul>
+                    <li><strong>Exception</strong> — Speeder Bike and similar cards may reposition twice per turn if their card states so.</li>
+                    <li><strong>Move Force Power</strong> — If a Force Power moves a unit, that uses the unit's reposition for the turn.</li>
+                </ul>
+                
+                <h3>4.3 Combat</h3>
+                <p>When a unit attacks another unit, the <strong>attacker deals its ATK to the defender</strong>. The attacked unit <strong>defends with half its ATK</strong> (rounded down), <strong>reducing the incoming damage</strong> by that amount — it does <em>not</em> strike back. If a defender's half-ATK block would be greater than the incoming damage, the attack still lands for <strong>1</strong>. So the damage a defender takes is <em>max(1, attacker ATK − half the defender's ATK)</em>, and <strong>the attacker takes no damage in return</strong>. A unit whose HP reaches 0 is destroyed and sent to the discard pile along with all attached Equipment.</p>
+                <p class="rule-new" data-ver="1.1"><strong>Changed in 1.1 <span class="new-badge">1.1</span></strong> — Combat is no longer mutual. Previously the attacker and defender dealt their ATK to <em>each other</em>. As of 1.1 the defender does not strike back at all; instead it <em>blocks</em>, reducing the damage it takes by half its own ATK (an attack always lands for at least 1). High-ATK units are therefore tougher to damage, and attacking never costs the attacker any HP.</p>
+                <p data-ver="2.0"><strong>Saber Battles <span class="new-badge">2.0</span>.</strong> When a Duelist attacks an enemy Duelist they enter a Saber Battle. Damage works exactly as above — the attacker deals its ATK and the defending Duelist <em>parries</em>, reducing the hit by half its ATK; neither side strikes back. What makes a duel special is <em>who may take part</em>: only Duelists may attack, be attacked, or interfere (see Section 8.5). Because duels are drawn-out exchanges, Duelist units carry much higher HP than ordinary troops.</p>
+                <p>When attacking the HQ or a Location directly, only the attacker deals damage — the target does not strike back.</p>
+                <p><strong>Simultaneous destruction rule</strong> — If a Flying unit attacks an HQ and a Force Power destroys that Flying unit in the same resolution window, the attack is cancelled.</p>
+            </section>
+            
+            <!-- 5 -->
+            <section class="rule-section" id="r-sec-5">
+                <h2><span class="num">05</span> Force Economy</h2>
+                <p>Force is the resource used to deploy cards and activate certain abilities.</p>
+                <ul>
+                    <li>Both players begin with 5 Force.</li>
+                    <li>Gain +1 Force at the start of each of your turns.</li>
+                    <li>Force does not carry over between turns — unspent Force is lost.</li>
+                    <li>The Force Cost of each card is printed in the bottom-right of the card.</li>
+                </ul>
+                <h3>5.1 Balancing Guide</h3>
+                <p>Use this table as a sanity check when designing cards. Cards with strong unique effects may intentionally cost more.</p>
+                <table class="rule-table">
+                    <thead><tr><th>Element</th><th>Base Cost Contribution</th></tr></thead>
+                    <tbody>
+                    <tr><td>Every 2 HP</td><td>+1 Force</td></tr>
+                    <tr><td>Every 2 ATK</td><td>+1 Force</td></tr>
+                    <tr><td>FS 1 / 2 / 3</td><td>+0 / +1 / +2 Force</td></tr>
+                    <tr><td>Ranged</td><td>+1 Force</td></tr>
+                    <tr><td>Flying</td><td>+2 Force</td></tr>
+                    <tr><td>Vehicle Hunter keyword</td><td>+1 Force</td></tr>
+                    <tr><td>Strong unique effect</td><td>+1 to +3 Force (designer's call)</td></tr>
+                    <tr><td>Bound (no eject)</td><td>−1 Force discount</td></tr>
+                    <tr><td>FS 0 / Droid</td><td>−1 Force discount</td></tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- 6 -->
+            <section class="rule-section" id="r-sec-6">
+                <h2><span class="num">06</span> Deck Building</h2>
+                <table class="rule-table">
+                    <thead><tr><th>Rule</th><th>Detail</th></tr></thead>
+                    <tbody>
+                    <tr><td>Deck size</td><td>Exactly 40 cards.</td></tr>
+                    <tr><td>Max copies per card</td><td>3 copies of any non-Legendary card.</td></tr>
+                    <tr><td>Legendary cards</td><td>Max 1 copy per deck.</td></tr>
+                    <tr><td>Hero / Villain limit</td><td>No limit — run as many as you like.</td></tr>
+                    <tr><td>HQ card</td><td>Chosen separately. Not counted in the 40 cards. Placed face-up before the game.</td></tr>
+                    <tr><td>Starting hand</td><td>5 cards.</td></tr>
+                    <tr><td>Hand limit</td><td>7 cards at end of turn.</td></tr>
+                    </tbody>
+                </table>
+                <h3>6.1 Faction Synergy</h3>
+                <p>Cards belong to factions such as the Rebel Alliance, Galactic Empire, and Bounty Hunters, plus neutral Force Power cards. Decks can freely mix factions.</p>
+                <p>The only faction bonus in the game comes from your HQ card. Each HQ card has its own Faction Bonus printed on it — read the card. The bonus applies to all cards on your field whose faction matches the one stated on the HQ.</p>
+                <p>Cards whose faction does not match your HQ receive no bonus. No other faction bonuses exist beyond what is printed on the HQ.</p>
+            </section>
+            
+            <!-- 7 -->
+            <section class="rule-section" id="r-sec-7">
+                <h2><span class="num">07</span> Status Effects</h2>
+                <p>Status effects are applied by Force Powers, Location actives, or unit abilities. Default duration is 1 turn unless stated otherwise on the card that applies them.</p>
+                <p>Multiple different status effects can be applied to the same unit simultaneously. Status effects applied during the opponent's turn take effect on their next turn, not retroactively.</p>
+                <table class="rule-table">
+                    <thead><tr><th>Status</th><th>Effect</th><th>Stacks?</th></tr></thead>
+                    <tbody>
+                    <tr><td>Stun</td><td>Unit skips its next attack entirely.</td><td>No — reapplying resets duration.</td></tr>
+                    <tr><td>Suppress</td><td>Unit cannot channel or trigger Force Powers.</td><td>No</td></tr>
+                    <tr><td>Corrupt</td><td>FS drops to 0 for duration. Unit loses access to Force Powers requiring FS.</td><td>No</td></tr>
+                    <tr><td>Disarm</td><td>ATK becomes 0 for duration. Unit can still block and reposition.</td><td>No</td></tr>
+                    <tr><td>Immobilize</td><td>Unit cannot reposition for duration.</td><td>No</td></tr>
+                    <tr><td>Expose</td><td>Unit takes double damage from all sources for duration.</td><td>No</td></tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- 8 -->
+            <section class="rule-section" id="r-sec-8">
+                <h2><span class="num">08</span> HQ Cards</h2>
+                <p>HQ cards are chosen outside your deck and placed face-up before the game begins. They cannot be replaced during play.</p>
+                <table class="rule-table">
+                    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+                    <tbody>
+                    <tr><td>Durability</td><td>HP of your base. No fixed range — set by the card, typically scaled to the strength of its passive.</td></tr>
+                    <tr><td>Faction Bonus</td><td>Applies to all matching faction cards on your field.</td></tr>
+                    <tr><td>Passive</td><td>Always-on effect while the HQ stands.</td></tr>
+                    <tr><td>Active (Cost X)</td><td>Costs Force to trigger. Once per turn unless stated otherwise.</td></tr>
+                    </tbody>
+                </table>
+                <h4>HQ Effect Types</h4>
+                <table class="rule-table">
+                    <thead><tr><th>Effect</th><th>Description</th></tr></thead>
+                    <tbody>
+                    <tr><td>Seek</td><td>Search deck for a card meeting a condition, reveal it, add to hand.</td></tr>
+                    <tr><td>Recover</td><td>Return a card from discard to hand or deck.</td></tr>
+                    <tr><td>Rally</td><td>Give all friendly units a temporary stat boost.</td></tr>
+                    <tr><td>Fortify</td><td>Reduce incoming damage to HQ this turn.</td></tr>
+                    <tr><td>Intel</td><td>Look at opponent's hand or top X cards of their deck.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- 8.5 SABER BATTLES (new in 2.0) -->
+            <section class="rule-section" id="r-sec-8b">
+                <div class="rule-new" data-ver="2.0">
+                    <h2><span class="num">8.5</span> Saber Battles <span class="new-badge">New in 2.0</span></h2>
+                    <p>With the arrival of the prequel era, lightsaber duels between Force-users are resolved as their own kind of combat, called a <strong>Saber Battle</strong>. Any unit that can fight in one carries the <strong>Duelist</strong> keyword (all Jedi and Sith heroes and villains, and a few specialist units).</p>
+                    
+                    <h3>8.5.1 Who Can Be Attacked</h3>
+                    <p>A <strong>Duelist may only be attacked by another Duelist.</strong> Ordinary blaster troops, vehicles, and droids cannot harm a Jedi or Sith in melee — the duelist simply deflects or evades them. When a Duelist attacks an enemy Duelist, the two enter a Saber Battle: a one-on-one exchange resolved on its own, separate from the rest of the board.</p>
+                    
+                    <h3>8.5.2 No Interference — The Core Rule</h3>
+                    <p><strong>While a Saber Battle is in progress, no other unit may interfere with it, and no Influence effect may be used on either duelist, unless a card explicitly says it can.</strong> The duel is sealed off — outside units, Force Powers, and abilities that would normally target or redirect a combatant simply cannot reach into it.</p>
+                    <ul>
+                        <li><strong>Only Duelists may interfere.</strong> Another Duelist (Jedi or Sith) may join or interrupt a Saber Battle — a third blade entering the fight. Non-Duelists cannot.</li>
+                        <li><strong>The specialist exception.</strong> A small number of units have card text that explicitly lets them interfere in a Saber Battle (for example, Captain Panaka leveling his blaster at Darth Maul, or Maul's own probe droids harrying a Jedi mid-duel). Only units whose card grants this may do so — read each card carefully.</li>
+                        <li><strong>Influence is blocked.</strong> Mind Trick, control effects, and other Influence powers have no effect on a unit that is in a Saber Battle, unless the Influence card specifically states it works on Duelists or in Saber Battles.</li>
+                    </ul>
+                    
+                    <h3>8.5.3 Resolving a Saber Battle</h3>
+                    <ul>
+                        <li>Damage follows the standard combat rule (Section 4.3): the attacking Duelist deals its ATK, and the defending Duelist parries, <strong>reducing</strong> the damage it takes by half its ATK (the hit still lands for at least 1). Neither Duelist strikes back. These values are modified by their saber-battle abilities (forms, double-blades, equipped lightsabers).</li>
+                        <li>Duels are wars of attrition, so Duelist units have considerably higher HP than ordinary units — expect a saber duel to last several exchanges.</li>
+                        <li>Cards marked <em>[Saber Battle]</em> or <em>[Saber Battle Only]</em> can only be used during one. "Duel of the Fates," for example, is played inside a Saber Battle and seals it completely — not even another Duelist may interfere.</li>
+                        <li>Protect, damage reduction, and similar defenses still apply normally <em>within</em> the duel; what changes is that <em>outside</em> units cannot join in.</li>
+                    </ul>
+                    
+                    <h3>8.5.4 Why It Matters</h3>
+                    <p>This system keeps the iconic one-on-one lightsaber duels of the saga feeling distinct: a Jedi and a Sith settle their fight personally, while the war rages on around them. A swarm of battle droids cannot simply gang up on a lone Jedi Master — but another Sith can change everything by stepping in.</p>
+                </div>
+            </section>
+            <p>Reduce your opponent's HQ Durability to 0. That player loses immediately.</p>
+            <h3>9.2 Deck Exhaustion</h3>
+            <p>When a player draws their last card, no reshuffle occurs. Both players continue with remaining cards and units. The game then ends when:</p>
+            <ul>
+                <li><strong>HQ reaches 0 Durability</strong> — that player loses immediately.</li>
+                <li><strong>Both HQs hit 0 simultaneously</strong> — compare total Durability damage dealt; highest damage dealer wins.</li>
+                <li><strong>Both players exhaust cards and units</strong> — player with more cards remaining in hand wins. If equal, it is a draw.</li>
+            </ul>
+            </section>
+            
+            <!-- 10 -->
+            <section class="rule-section" id="r-sec-10">
+                <h2><span class="num">10</span> Keyword Reference</h2>
+                <table class="rule-table">
+                    <thead><tr><th>Keyword</th><th>Meaning</th></tr></thead>
+                    <tbody>
+                    <tr><td>Vehicle Hunter</td><td>Doubles ATK when attacking a Vehicle unit.</td></tr>
+                    <tr><td>Flying</td><td>Bypasses front line. Only hit by Ranged units or other Flying units.</td></tr>
+                    <tr><td>Ground</td><td>Standard movement and targeting rules apply.</td></tr>
+                    <tr><td>Is Pilot</td><td>This unit can mount a Vehicle card.</td></tr>
+                    <tr><td>Eject / Eject X</td><td>Survives vehicle destruction at 1 HP or X HP.</td></tr>
+                    <tr><td>Bound</td><td>Destroyed with the vehicle. Grants −1 Force Cost discount.</td></tr>
+                    <tr><td>Legendary</td><td>Max 1 copy per deck.</td></tr>
+                    <tr><td>Reusable</td><td>Goes to Force Pool instead of discard after use.</td></tr>
+                    <tr><td>One-Use</td><td>Discarded immediately after use.</td></tr>
+                    <tr><td>Reactive</td><td>Can be played during the opponent's turn (Attack timing).</td></tr>
+                    <tr class="rule-new" data-ver="1.2"><td>Evolution <span class="new-badge">1.2</span></td><td>This Unit transforms between numbered stages when conditions are met. See Section 3.5.</td></tr>
+                    <tr class="rule-new" data-ver="1.2"><td>Redeemable <span class="new-badge">1.2</span></td><td>This unit can be turned from the dark side. Every Darth Vader unit has this tag. It marks a valid target for redemption effects (e.g. "Redemption of Anakin") and for abilities that reward sparing a foe (e.g. Luke's Mercy). A Redeemable unit is still a normal enemy in every other respect.</td></tr>
+                    <tr class="rule-new" data-ver="2.0"><td>Duelist <span class="new-badge">2.0</span></td><td>A lightsaber combatant (Jedi or Sith, and a few specialists). Can only be attacked by other Duelists, and fights enemy Duelists in <strong>Saber Battles</strong>. No one may interfere in a Saber Battle unless their card says so — normally only other Duelists. See Section 8.5.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- 11 -->
+            <section class="rule-section" id="r-sec-11">
+                <h2><span class="num">11</span> Quick Reference</h2>
+                <table class="rule-table">
+                    <thead><tr><th>Topic</th><th>Rule</th></tr></thead>
+                    <tbody>
+                    <tr><td>Deck size</td><td>40 cards</td></tr>
+                    <tr><td>Hand limit</td><td>7 cards at end of turn</td></tr>
+                    <tr><td>Starting hand</td><td>5 cards</td></tr>
+                    <tr><td>Starting Force</td><td>5, +1 per turn</td></tr>
+                    <tr><td>First turn</td><td>Deploy only, no attacks</td></tr>
+                    <tr><td>Front Line slots</td><td>4 units max</td></tr>
+                    <tr><td>Support Line slots</td><td>3 locations max</td></tr>
+                    <tr><td>Equipment per unit</td><td>1–2 slots; Vehicle takes both</td></tr>
+                    <tr><td>Max copies per card</td><td>3 (Legendary cards: 1)</td></tr>
+                    <tr><td>Win condition</td><td>Destroy opponent's HQ</td></tr>
+                    <tr><td>Deck runs out</td><td>Play until HQ destroyed or resources exhausted</td></tr>
+                    <tr><td>Faction bonus source</td><td>HQ card only</td></tr>
+                    <tr><td>Flying rule</td><td>Bypasses front line; only hit by Ranged or Flying</td></tr>
+                    <tr><td>Vehicle Hunter</td><td>Doubles ATK vs Vehicle units</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div><!-- .rules-content -->
+    </div><!-- .rules-layout -->
+</div><!-- #view-rules -->
+
+<!-- ═══ PLAY VIEW ═══ -->
+<div class="view" id="view-play"></div>
+
+<!-- CARD DETAIL MODAL -->
+<div id="modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-card">
+        <button class="modal-close" onclick="closeModalDirect()">&#x2715;</button>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script src="cards.js"></script>
+<script src="app.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
